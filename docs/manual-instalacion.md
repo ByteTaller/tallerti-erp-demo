@@ -17,8 +17,10 @@ npm run build
 npm start            # API en PORT (4000 por defecto)
 ```
 Sirve el cliente compilado (`client/dist`) con tu servidor web o usa el
-`client/Dockerfile` (nginx). Crea el primer administrador según el procedimiento
-interno de ByteTaller; no existe usuario por defecto.
+`client/Dockerfile` (nginx). No existe usuario por defecto. Si vienes de una versión vieja con usuarios de
+demostración sembrados, rota sus contraseñas o desactívalos antes de exponer el
+sistema: en el servidor, `RESET_USERNAME=<usuario> RESET_PASSWORD='<clave nueva>'
+npm run reset-password --prefix server`.
 
 ## Docker Compose (opcional)
 `docker-compose.prod.yml` levanta servicios opcionales de terceros (proxy,
