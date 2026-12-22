@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   ByteTaller ERP Design System Tokens & Dynamic Palettes
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --font-sans: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-windows: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif;
+  --font-brand: 'Dosis', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+  /* Default Palette: ByteTaller Oficial (Blue to Emerald) */
+  --brand-primary: #0284c7;
+  --brand-secondary: #10b981;
+  --brand-accent: #20c997;
+  --brand-gradient: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #0369a1 0%, #059669 100%);
+  --brand-glow: 0 0 25px -5px rgba(2, 132, 199, 0.35);
+
+  /* Windows 11 Dark Mica & Surface Colors */
+  --bg-app: #1a1e29;
+  --bg-titlebar: #141720;
+  --bg-menubar: #181b24;
+  --bg-sidebar: #10131c;
+  --bg-statusbar: #0f1219;
+  --bg-card: rgba(26, 32, 47, 0.85);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-win: rgba(255, 255, 255, 0.09);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+/* Palette 1: ByteTaller Oficial */
+.palette-bytetaller {
+  --brand-primary: #0284c7;
+  --brand-secondary: #10b981;
+  --brand-accent: #20c997;
+  --brand-gradient: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #0369a1 0%, #059669 100%);
+  --brand-glow: 0 0 25px -5px rgba(2, 132, 199, 0.35);
+}
+
+/* Palette 2: Cyber Cyan & Indigo */
+.palette-cyber_cyan {
+  --brand-primary: #06b6d4;
+  --brand-secondary: #6366f1;
+  --brand-accent: #38bdf8;
+  --brand-gradient: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #0891b2 0%, #4f46e5 100%);
+  --brand-glow: 0 0 25px -5px rgba(6, 182, 212, 0.35);
+}
+
+/* Palette 3: Obsidian & Gold Industrial */
+.palette-obsidian_gold {
+  --brand-primary: #f59e0b;
+  --brand-secondary: #d97706;
+  --brand-accent: #fbbf24;
+  --brand-gradient: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+  --brand-glow: 0 0 25px -5px rgba(245, 158, 11, 0.35);
+}
+
+/* Palette 4: Emerald Matrix Lab */
+.palette-emerald_matrix {
+  --brand-primary: #10b981;
+  --brand-secondary: #059669;
+  --brand-accent: #34d399;
+  --brand-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --brand-glow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+}
+
+/* Palette 5: Crimson Executive */
+.palette-crimson_pro {
+  --brand-primary: #f43f5e;
+  --brand-secondary: #be123c;
+  --brand-accent: #fb7185;
+  --brand-gradient: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+  --brand-glow: 0 0 25px -5px rgba(244, 63, 94, 0.35);
+}
+
+/* Palette 6: Electric Indigo AI */
+.palette-electric_indigo {
+  --brand-primary: #8b5cf6;
+  --brand-secondary: #ec4899;
+  --brand-accent: #a855f7;
+  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  --brand-glow: 0 0 25px -5px rgba(139, 92, 246, 0.35);
+}
+
+/* Light Theme Mode Overrides (Windows 11 Light Mica) */
+.theme-light {
+  color-scheme: light;
+  --bg-app: #f3f3f3;
+  --bg-titlebar: #e9e9e9;
+  --bg-menubar: #efefef;
+  --bg-sidebar: #f8f8f8;
+  --bg-statusbar: #e6e6e6;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --border-card: rgba(0, 0, 0, 0.08);
+  --border-win: rgba(0, 0, 0, 0.1);
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  user-select: none;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-windows {
+  font-family: var(--font-windows);
+}
+
+/* Gradient & Brand Utilities */
+.bg-brand-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-brand-gradient-hover:hover {
+  background: var(--brand-gradient-hover);
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-brand {
+  box-shadow: var(--brand-glow);
+}
+
+.border-brand {
+  border-color: var(--brand-primary);
+}
+
+/* Windows 11 Native Mica & Acrylic effects */
+.win-mica {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+}
+
+.win-border {
+  border: 1px solid var(--border-win);
+}
+
+/* Windows 11 Titlebar caption buttons */
+.win-caption-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 34px;
+  color: #cbd5e1;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  cursor: default;
+}
+
+.win-caption-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.theme-light .win-caption-btn {
+  color: #475569;
+}
+
+.theme-light .win-caption-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+
+.win-close-btn:hover {
+  background-color: #e81123 !important;
+  color: #ffffff !important;
+}
+
+.win-close-btn:active {
+  background-color: #bf0f1d !important;
+  color: #ffffff !important;
+}
+
+/* Windows 11 Fluent Active Indicator Pill */
+.fluent-pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: var(--brand-primary);
+  box-shadow: 0 0 8px var(--brand-primary);
+}
+
+/* Windows 11 Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Windows 11 Desktop Window Frame container */
+.win11-desktop-workspace {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #0d1117;
+}
+
+.win11-window-container {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Circuit grid pattern for content area */
+.bg-grid-pattern {
+  background-size: 28px 28px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.theme-light .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}

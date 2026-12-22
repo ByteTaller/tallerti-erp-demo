@@ -1,0 +1,155 @@
+version: '3.8'
+
+services:
+  # --- 1. REVERSE PROXY & GATEWAY (TRAEFIK) ---
+  traefik:
+    image: traefik:v3.0
+    container_name: tallerti-traefik
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
+      - "--certificatesresolvers.myresolver.acme.email=admin@example.invalid"
+      - "--certificatesresolvers.myresolver.acme.storage=/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./traefik-data/acme.json:/acme.json"
+    restart: always
+
+  # --- 2. BASE DE DATOS PRINCIPAL (POSTGRESQL 16 + PGVECTOR + POSTGIS) ---
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: tallerti-postgres
+    environment:
+      POSTGRES_DB: tallerti_db
+      POSTGRES_USER: tallerti_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requerido}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+
+  # --- 3. CACHÉ & PUBSUB (REDIS 7) ---
+  redis:
+    image: redis:7-alpine
+    container_name: tallerti-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    restart: always
+
+  # --- 4. ALMACENAMIENTO DE ESQUEMAS Y FOTOS (MINIO S3 COMPATIBLE) ---
+  minio:
+    image: minio/minio:latest
+    container_name: tallerti-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio_admin
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?MINIO_PASSWORD requerido}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: always
+
+  # --- 5. WHATSAPP BUSINESS GATEWAY (EVOLUTION API / BAILEYS) ---
+  evolution-api:
+    image: atendai/evolution-api:v1.8.2
+    container_name: tallerti-whatsapp
+    environment:
+      DATABASE_ENABLED: "true"
+      DATABASE_CONNECTION_URI: "postgresql://tallerti_user:${DB_PASSWORD:?DB_PASSWORD requerido}@postgres:5432/tallerti_db?schema=evolution"
+      AUTHENTICATION_API_KEY: ${WHATSAPP_API_KEY:-}
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8080:8080"
+    restart: always
+
+  # --- 6. MOTOR DE INFERENCIA IA LOCAL (OLLAMA / vLLM) ---
+  ai-inference:
+    image: ollama/ollama:latest
+    container_name: tallerti-ai-ollama
+    volumes:
+      - ollamadata:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: always
+
+  # --- 7. SERVIDOR DE SOPORTE REMOTO OPEN SOURCE (RUSTDESK SERVER) ---
+  hbbs:
+    image: rustdesk/rustdesk-server:latest
+    container_name: tallerti-rustdesk-hbbs
+    command: hbbs -r rustdesk.example.invalid:21117
+    volumes:
+      - rustdeskdata:/root
+    ports:
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
+    restart: always
+
+  hbbr:
+    image: rustdesk/rustdesk-server:latest
+    container_name: tallerti-rustdesk-hbbr
+    command: hbbr
+    volumes:
+      - rustdeskdata:/root
+    ports:
+      - "21117:21117"
+    restart: always
+
+  # --- 8. TALLER-TI ERP CORE API (BACKEND) ---
+  api-core:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: tallerti-api-core
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET requerido}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN requerido (orígenes exactos)}
+      WHATSAPP_API_URL: http://evolution-api:8080
+      WHATSAPP_API_KEY: ${WHATSAPP_API_KEY:-}
+      OLLAMA_URL: http://ai-inference:11434
+      RUSTDESK_RELAY: ${RUSTDESK_RELAY:-}
+      RUSTDESK_KEY: ${RUSTDESK_KEY:-}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-}
+    volumes:
+      - ./server/data:/app/data
+      - ./server/uploads:/app/uploads
+    depends_on:
+      - postgres
+      - redis
+      - minio
+    ports:
+      - "4000:4000"
+    restart: always
+
+  # --- 9. TALLER-TI FRONTEND & CLIENT PORTAL ---
+  client-web:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: tallerti-client-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api-core
+    restart: always
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  ollamadata:
+  rustdeskdata:

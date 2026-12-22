@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.agents/
+data/
+server/data/
+uploads/
+server/uploads/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.zip
+traefik-data/
