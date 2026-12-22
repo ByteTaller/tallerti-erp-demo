@@ -22,6 +22,7 @@ export const db = new DatabaseSync(dbPath);
 try {
   db.exec('PRAGMA journal_mode = WAL;');
   db.exec('PRAGMA synchronous = NORMAL;');
+  db.exec('PRAGMA busy_timeout = 5000;');
 } catch (e) {
   console.warn('Pragma config notice:', e);
 }

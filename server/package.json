@@ -9,7 +9,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "seed": "tsx src/database/seed.ts",
-    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test": "tsx --test --test-concurrency=1 \"src/**/*.test.ts\"",
     "reset-password": "tsx src/scripts/reset-password.ts"
   },
   "dependencies": {
