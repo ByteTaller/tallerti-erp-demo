@@ -51,7 +51,7 @@ export const WindowsStatusBar: React.FC<WindowsStatusBarProps> = ({ zoomLevel, o
         <span className="text-slate-700 hidden sm:inline">|</span>
 
         <span className="hidden sm:inline text-slate-500">
-          {settings.companyName} &bull; {settings.city || 'Bogotá'}
+          {settings.companyName} &bull; {settings.city || ''}
         </span>
       </div>
 

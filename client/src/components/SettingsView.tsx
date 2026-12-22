@@ -546,14 +546,14 @@ export const SettingsView: React.FC = () => {
 
               <div>
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-1.5">
-                  Identificación Tributaria (NIT / CIF / RUT):
+                  Identificación fiscal:
                 </label>
                 <input
                   type="text"
                   value={taxId}
                   onChange={(e) => setTaxId(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 font-mono"
-                  placeholder="Ej: 901.458.129-4"
+                  placeholder="Ej: ID-FISCAL-001"
                 />
               </div>
 
@@ -579,7 +579,7 @@ export const SettingsView: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
-                  placeholder="+57 (300) 123-4567"
+                  placeholder="+1 555 010 0100"
                 />
               </div>
 
@@ -592,7 +592,7 @@ export const SettingsView: React.FC = () => {
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 font-mono"
-                  placeholder="+57 315 888 9900"
+                  placeholder="+1 555 010 0100"
                 />
               </div>
 
@@ -618,7 +618,7 @@ export const SettingsView: React.FC = () => {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
-                  placeholder="Calle 100 #15-30, Oficina 602"
+                  placeholder="Dirección de la empresa"
                 />
               </div>
             </div>
@@ -675,7 +675,7 @@ export const SettingsView: React.FC = () => {
 
               <div>
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-1.5">
-                  Tasa de IVA / Impuesto Predeterminada (%):
+                  Tasa de impuesto predeterminada (%):
                 </label>
                 <input
                   type="number"
@@ -754,7 +754,7 @@ export const SettingsView: React.FC = () => {
               <div className="p-5 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">Servidor RustDesk Relay</span>
-                  <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-mono font-bold">ONLINE</span>
+                  <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-mono font-bold">CONFIGURABLE</span>
                 </div>
                 <p className="text-xs text-slate-400 font-mono">(configurar en .env)</p>
                 <p className="text-[11px] text-slate-500">Cifrado de extremo a extremo para sesiones remotas L1/L2.</p>

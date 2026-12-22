@@ -201,9 +201,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="p-2 rounded bg-slate-900/60 border border-slate-800/80 flex items-center justify-between text-[10px]">
             <span className="text-slate-400 flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              <span>RustDesk 21117</span>
+              <span>Soporte remoto</span>
             </span>
-            <span className="text-emerald-400 font-mono font-bold">ONLINE</span>
+            <span className="text-emerald-400 font-mono font-bold">CONFIGURABLE</span>
           </div>
         </div>
       ) : (

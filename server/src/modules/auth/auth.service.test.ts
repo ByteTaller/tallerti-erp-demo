@@ -45,7 +45,7 @@ describe('AuthService Suite', () => {
       passwordPlain: 'superTech2026',
       fullName: 'Técnico de Prueba Automatizada',
       role: 'WORKSHOP_TECH',
-      phone: '+573009998877'
+      phone: '+1 555 010 0199'
     };
 
     const created = authService.createUser(testUser);

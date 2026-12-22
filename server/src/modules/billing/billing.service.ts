@@ -15,7 +15,7 @@ export interface CreateQuoteData {
   workOrderId?: string;
   ticketId?: string;
   items: CreateQuoteItemData[];
-  taxRate?: number; // default 0.19 (19%)
+  taxRate?: number; // fracción, p. ej. 0.06625; por defecto 0
   notes?: string;
   validUntilDays?: number;
 }
@@ -121,7 +121,7 @@ export class BillingService {
       return { ...it, total };
     });
 
-    const taxRate = data.taxRate !== undefined ? data.taxRate : 0.19;
+    const taxRate = data.taxRate !== undefined ? data.taxRate : 0;
     const taxAmount = subtotal * taxRate;
     const totalAmount = subtotal + taxAmount;
 

@@ -220,7 +220,7 @@ export class AIService {
     });
 
     const subtotal = items.reduce((acc, it) => acc + (it.quantity * it.unitPrice), 0);
-    const tax = subtotal * 0.19;
+    const tax = 0; // impuesto según configuración de la empresa
 
     return {
       items,

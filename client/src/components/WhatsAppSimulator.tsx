@@ -6,7 +6,7 @@ import {
 import { api, socket } from '../services/api.js';
 
 export const WhatsAppSimulator: React.FC = () => {
-  const [phone, setPhone] = useState<string>('573158889900');
+  const [phone, setPhone] = useState<string>('15550100111');
   const [messages, setMessages] = useState<any[]>([]);
   const [inputMessage, setInputMessage] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
@@ -85,9 +85,9 @@ export const WhatsAppSimulator: React.FC = () => {
             onChange={(e) => setPhone(e.target.value)}
             className="bg-slate-900 border border-slate-700 text-white font-mono font-bold rounded-lg px-2.5 py-1 focus:outline-none"
           >
-            <option value="573158889900">+57 315 888 9900 (InnovaTech S.A.S)</option>
-            <option value="573105556677">+57 310 555 6677 (Dr. Roberto Mendoza)</option>
-            <option value="573204443322">+57 320 444 3322 (Colegio San Martín)</option>
+            <option value="15550100111">+1 555 010 0111 (Empresa Ejemplo ficticia)</option>
+            <option value="15550100122">+1 555 010 0122 (Cliente Ejemplo ficticio)</option>
+            <option value="15550100133">+1 555 010 0133 (Institución Ejemplo ficticia)</option>
           </select>
         </div>
       </div>

@@ -130,7 +130,7 @@ export const BillingQuotesView: React.FC = () => {
   };
 
   const modalSubtotal = newLines.reduce((sum, line) => sum + (line.quantity * (line.unitPrice || 0)), 0);
-  const taxRatePercent = (settings.defaultTaxRate || 19) / 100;
+  const taxRatePercent = (settings.defaultTaxRate || 0) / 100;
   const modalTaxAmount = modalSubtotal * taxRatePercent;
   const modalTotal = modalSubtotal + modalTaxAmount;
 
@@ -360,10 +360,10 @@ export const BillingQuotesView: React.FC = () => {
                           {settings.companyName}
                         </h2>
                         <p className="text-[11px] text-slate-400">
-                          NIT: {settings.taxId || '901.458.129-4'} &bull; Tel: {settings.phone || '+57 300 123 4567'}
+                          ID fiscal: {settings.taxId || '—'} &bull; Tel: {settings.phone || '—'}
                         </p>
                         <p className="text-[11px] text-slate-400">
-                          {settings.address || 'Calle 100 #15-30, Oficina 602'} &bull; {settings.city || 'Bogotá'}
+                          {settings.address || ''} &bull; {settings.city || ''}
                         </p>
                       </div>
                     </div>
@@ -503,7 +503,7 @@ export const BillingQuotesView: React.FC = () => {
                         <span>{formatCurrency(Number(selectedQuote.subtotal ?? (selectedQuote as any).subtotal ?? 0))}</span>
                       </div>
                       <div className="flex justify-between text-slate-400">
-                        <span>IVA ({settings.defaultTaxRate || 19}%):</span>
+                        <span>Impuesto ({settings.defaultTaxRate || 0}%):</span>
                         <span>{formatCurrency(Number(selectedQuote.taxAmount ?? (selectedQuote as any).tax_amount ?? 0))}</span>
                       </div>
                       <div className="flex justify-between text-base font-black text-emerald-400 border-t border-slate-800 pt-2 font-windows">
@@ -631,7 +631,7 @@ export const BillingQuotesView: React.FC = () => {
                 >
                   {customers.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.name} ({c.taxId || c.phone || 'Sin NIT'})
+                      {c.name} ({c.taxId || c.phone || 'Sin ID fiscal'})
                     </option>
                   ))}
                 </select>
@@ -739,7 +739,7 @@ export const BillingQuotesView: React.FC = () => {
               {/* Financial Calculation Box */}
               <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
                 <div className="text-slate-400">
-                  Subtotal: <strong className="text-slate-200">{formatCurrency(modalSubtotal)}</strong> &bull; IVA ({settings.defaultTaxRate || 19}%): <strong className="text-slate-200">{formatCurrency(modalTaxAmount)}</strong>
+                  Subtotal: <strong className="text-slate-200">{formatCurrency(modalSubtotal)}</strong> &bull; Impuesto ({settings.defaultTaxRate || 0}%): <strong className="text-slate-200">{formatCurrency(modalTaxAmount)}</strong>
                 </div>
                 <div className="text-sm font-bold text-emerald-400">
                   Total: {formatCurrency(modalTotal)}

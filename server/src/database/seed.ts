@@ -180,7 +180,7 @@ export function seedDatabase(opts: { forceDemo?: boolean; demoPassword?: string 
   insertPlan.run(planGoldId, 'Plan Gold Corporativo', 'PLAN-GOLD-2026', 'Soporte TI ilimitado L1/L2, 15 horas de soporte remoto avanzado, 4 visitas presenciales al mes y 15% de descuento en repuestos.', 280.00, 15, 4, 15.0, 2);
   insertPlan.run(planSilverId, 'Plan Silver PYME', 'PLAN-SILVER-2026', 'Soporte remoto para hasta 10 puestos de trabajo, 6 horas de soporte remoto mensual y 1 visita preventiva.', 120.00, 6, 1, 10.0, 4);
 
-  // Suscripción de InnovaTech
+  // Suscripción de la empresa ejemplo
   const insertSub = db.prepare(`
     INSERT OR IGNORE INTO subscriptions (id, customer_id, plan_id, status, current_period_start, current_period_end, remaining_remote_hours, remaining_onsite_visits, auto_renew)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

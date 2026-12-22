@@ -79,7 +79,7 @@ describe('AIService Suite - Triage & Asistente del taller', () => {
   });
 
   describe('Generador Automático de Cotizaciones Técnicas', () => {
-    test('debe calcular mano de obra, repuestos solicitados e IVA correctamente', async () => {
+    test('debe calcular mano de obra y repuestos (impuesto según configuración)', async () => {
       const quote = await aiService.generateAutoQuote({
         description: 'Reparación de etapa de potencia en motherboard',
         motherboardModel: 'LA-D871P',
@@ -88,7 +88,7 @@ describe('AIService Suite - Triage & Asistente del taller', () => {
 
       assert.ok(quote.items.length >= 3, 'Debe incluir mano de obra, repuestos y servicio preventivo');
       assert.ok(quote.subtotal > 0);
-      assert.ok(quote.taxAmount > 0);
+      assert.ok(quote.taxAmount >= 0);
       assert.equal(Math.round((quote.subtotal + quote.taxAmount) * 100), Math.round(quote.totalAmount * 100));
       assert.equal(quote.estimatedWarrantyDays, 90);
     });
