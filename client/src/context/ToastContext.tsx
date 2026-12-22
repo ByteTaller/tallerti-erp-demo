@@ -53,34 +53,34 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       case 'success':
         return {
           border: 'border-emerald-500/40',
-          bg: 'bg-slate-900/95',
-          iconColor: 'text-emerald-400',
-          titleColor: 'text-emerald-300',
+          bg: 'bg-gray-50/95',
+          iconColor: 'text-emerald-600',
+          titleColor: 'text-emerald-600',
           Icon: CheckCircle2
         };
       case 'error':
         return {
           border: 'border-rose-500/40',
-          bg: 'bg-slate-900/95',
-          iconColor: 'text-rose-400',
-          titleColor: 'text-rose-300',
+          bg: 'bg-gray-50/95',
+          iconColor: 'text-rose-600',
+          titleColor: 'text-rose-600',
           Icon: AlertCircle
         };
       case 'warning':
         return {
           border: 'border-amber-500/40',
-          bg: 'bg-slate-900/95',
-          iconColor: 'text-amber-400',
-          titleColor: 'text-amber-300',
+          bg: 'bg-gray-50/95',
+          iconColor: 'text-amber-600',
+          titleColor: 'text-amber-600',
           Icon: AlertTriangle
         };
       case 'info':
       default:
         return {
-          border: 'border-cyan-500/40',
-          bg: 'bg-slate-900/95',
-          iconColor: 'text-cyan-400',
-          titleColor: 'text-cyan-300',
+          border: 'border-[#714B67]/25',
+          bg: 'bg-gray-50/95',
+          iconColor: 'text-[#714B67]',
+          titleColor: 'text-[#714B67]',
           Icon: Info
         };
     }
@@ -99,26 +99,26 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start space-x-3 p-4 rounded-2xl border shadow-2xl backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-bottom-5 ${style.bg} ${style.border}`}
+              className={`pointer-events-auto flex items-start space-x-3 p-4 rounded-md border shadow-sm backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-bottom-5${style.bg}${style.border}`}
             >
-              <div className={`shrink-0 mt-0.5 ${style.iconColor}`}>
+              <div className={`shrink-0 mt-0.5${style.iconColor}`}>
                 <IconComponent className="w-5 h-5" />
               </div>
 
               <div className="flex-1 min-w-0">
                 {toast.title && (
-                  <h4 className={`text-xs font-bold uppercase tracking-wider mb-0.5 ${style.titleColor}`}>
+                  <h4 className={`text-xs font-bold uppercase tracking-wider mb-0.5${style.titleColor}`}>
                     {toast.title}
                   </h4>
                 )}
-                <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                <p className="text-xs text-gray-800 leading-relaxed font-medium">
                   {toast.message}
                 </p>
               </div>
 
               <button
                 onClick={() => removeToast(toast.id)}
-                className="shrink-0 text-slate-400 hover:text-white transition-colors p-1 -mr-1 -mt-1 rounded-lg hover:bg-slate-800"
+                className="shrink-0 text-gray-500 hover:text-gray-900 transition-colors p-1 -mr-1 -mt-1 rounded-lg hover:bg-gray-100"
                 title="Cerrar notificación"
               >
                 <X className="w-4 h-4" />

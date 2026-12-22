@@ -45,7 +45,7 @@ const defaultSettings: CompanySettings = {
   warrantyDays: 90,
   termsFooter: 'Garantía técnica de 90 días en reparaciones de microelectrónica y placas base. Respaldado por el sello de calidad ByteTaller.',
   activePalette: 'bytetaller',
-  themeMode: 'dark'
+  themeMode: 'light'
 };
 
 interface SettingsContextType {
@@ -85,7 +85,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     root.classList.remove('theme-dark', 'theme-light');
 
     root.classList.add(`palette-${palette}`);
-    root.classList.add(`theme-${mode}`);
+    root.classList.add('theme-light');
   }, []);
 
   const loadSettings = async () => {
@@ -97,7 +97,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           localStorage.setItem('bytetaller_settings', JSON.stringify(merged));
           return merged;
         });
-        applyThemeClasses(remote.activePalette || 'bytetaller', remote.themeMode || 'dark');
+        applyThemeClasses(remote.activePalette || 'bytetaller', 'light');
       }
     } catch (e) {
       console.warn('Could not load remote settings, using local defaults:', e);

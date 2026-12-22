@@ -36,7 +36,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       title: 'LABORATORIO & CAD',
       items: [
-        { id: 'workshop', label: 'Taller & Microelectrónica', icon: Wrench, badge: workshopQueue, badgeColor: 'bg-amber-500/20 text-amber-300 border border-amber-500/30' },
+        { id: 'workshop', label: 'Taller & Microelectrónica', icon: Wrench, badge: workshopQueue, badgeColor: 'bg-amber-500/20 text-amber-600 border border-amber-500/30' },
         { id: 'schematics', label: 'Esquemas & Boardview CAD', icon: Binary, badge: 'CAD' },
         { id: 'inventory', label: 'Inventario & Repuestos / ICs', icon: Boxes, badge: null },
       ]
@@ -56,7 +56,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'whatsapp', label: 'Simulador WhatsApp Gateway', icon: MessageSquare, badge: 'Bot' },
         { id: 'portal', label: 'Portal Clientes (Tracking)', icon: Globe, badge: 'Live' },
         { id: 'users', label: 'Usuarios & Accesos', icon: ShieldCheck, badge: 'RBAC' },
-        { id: 'settings', label: 'Configuración & Temas', icon: Settings, badge: 'Temas', badgeColor: 'bg-brand-gradient text-white' },
+        { id: 'settings', label: 'Configuración & Temas', icon: Settings, badge: 'Temas', badgeColor: 'bg-[#714B67] text-white' },
       ]
     }
   ];
@@ -87,13 +87,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
               />
             ) : null}
             <div 
-              className="w-7 h-7 rounded bg-brand-gradient flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm"
+              className="w-7 h-7 rounded bg-[#714B67] flex items-center justify-center text-[10px] font-semibold text-white shrink-0 shadow-sm"
               style={{ display: settings.logoUrl ? 'none' : 'flex' }}
             >
               BT
             </div>
             <div className="truncate">
-              <span className="font-bold text-slate-200 tracking-wide block truncate">
+              <span className="font-bold text-gray-800 tracking-wide block truncate">
                 {settings.companyName || 'ByteTaller'}
               </span>
             </div>
@@ -113,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               />
             ) : null}
             <div 
-              className="w-7 h-7 rounded bg-brand-gradient flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm"
+              className="w-7 h-7 rounded bg-[#714B67] flex items-center justify-center text-[10px] font-semibold text-white shrink-0 shadow-sm"
               style={{ display: settings.logoUrl ? 'none' : 'flex' }}
             >
               BT
@@ -124,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {onToggleCollapse && !isCollapsed && (
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors"
             title="Colapsar panel de navegación (Ctrl + B)"
           >
             <PanelLeftClose className="w-4 h-4" />
@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="py-2 flex justify-center border-b border-[var(--border-win)]">
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors"
             title="Expandir panel de navegación (Ctrl + B)"
           >
             <PanelLeftOpen className="w-4 h-4" />
@@ -150,7 +150,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {sections.map((sec, secIdx) => (
           <div key={secIdx}>
             {!isCollapsed && (
-              <div className="px-2.5 pb-1 text-[10px] font-bold text-slate-500 tracking-wider">
+              <div className="px-2.5 pb-1 text-[10px] font-bold text-gray-500 tracking-wider">
                 {sec.title}
               </div>
             )}
@@ -168,21 +168,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       isCollapsed ? 'justify-center px-0' : 'justify-between px-2.5'
                     } py-2 rounded-md text-xs font-medium transition-colors ${
                       isActive
-                        ? 'bg-white/10 text-white font-semibold'
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-white/5'
+                        ? 'bg-[#f3eef1] text-[#714B67] font-semibold'
+                        : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
                     }`}
                   >
                     {/* Windows 11 Fluent Active Indicator */}
                     {isActive && <div className="fluent-pill" />}
 
                     <div className="flex items-center space-x-2.5 truncate">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 shrink-0${isActive ? 'text-[#714B67]' : 'text-gray-500'}`} />
                       {!isCollapsed && <span className="truncate">{item.label}</span>}
                     </div>
 
                     {!isCollapsed && item.badge !== null && (
-                      <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded shrink-0 ml-1 ${
-                        item.badgeColor || (isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400 border border-slate-700/60')
+                      <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded shrink-0 ml-1${
+                        item.badgeColor || (isActive ? 'bg-[#f3eef1] text-gray-900' : 'bg-gray-100 text-gray-500 border border-gray-300')
                       }`}>
                         {item.badge}
                       </span>
@@ -197,13 +197,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Footer System Info */}
       {!isCollapsed ? (
-        <div className="p-2 border-t border-[var(--border-win)] bg-slate-950/40">
-          <div className="p-2 rounded bg-slate-900/60 border border-slate-800/80 flex items-center justify-between text-[10px]">
-            <span className="text-slate-400 flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-emerald-400" />
+        <div className="p-2 border-t border-[var(--border-win)] bg-white">
+          <div className="p-2 rounded bg-gray-50 border border-gray-200 flex items-center justify-between text-[10px]">
+            <span className="text-gray-500 flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-emerald-600" />
               <span>Soporte remoto</span>
             </span>
-            <span className="text-emerald-400 font-mono font-bold">CONFIGURABLE</span>
+            <span className="text-emerald-600 font-mono font-bold">CONFIGURABLE</span>
           </div>
         </div>
       ) : (

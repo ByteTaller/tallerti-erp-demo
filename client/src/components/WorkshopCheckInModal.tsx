@@ -159,33 +159,33 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white border border-gray-200 rounded-md w-full max-w-2xl shadow-sm overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/40">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center border border-cyan-500/30">
+            <div className="w-8 h-8 rounded-lg bg-[#f3eef1] text-[#714B67] flex items-center justify-center border border-[#714B67]/25">
               <Wrench className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Check-in de Equipo en Taller</h2>
-              <p className="text-xs text-slate-400">Recepción digital con inspección y firma biométrica del cliente.</p>
+              <h2 className="text-base font-bold text-gray-900">Check-in de Equipo en Taller</h2>
+              <p className="text-xs text-gray-500">Recepción digital con inspección y firma biométrica del cliente.</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
+          <button onClick={onClose} className="p-1.5 text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Step Progress Bar */}
-        <div className="grid grid-cols-3 bg-slate-950/80 border-b border-slate-800 text-xs text-center font-semibold">
-          <div className={`py-2.5 border-r border-slate-800 ${step >= 1 ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-500'}`}>
+        <div className="grid grid-cols-3 bg-white/80 border-b border-gray-200 text-xs text-center font-semibold">
+          <div className={`py-2.5 border-r border-gray-200${step >= 1 ? 'text-[#714B67] bg-[#f3eef1]' : 'text-gray-500'}`}>
             1. Cliente & Activo
           </div>
-          <div className={`py-2.5 border-r border-slate-800 ${step >= 2 ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-500'}`}>
+          <div className={`py-2.5 border-r border-gray-200${step >= 2 ? 'text-[#714B67] bg-[#f3eef1]' : 'text-gray-500'}`}>
             2. Síntomas & Daños
           </div>
-          <div className={`py-2.5 ${step >= 3 ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-500'}`}>
+          <div className={`py-2.5${step >= 3 ? 'text-[#714B67] bg-[#f3eef1]' : 'text-gray-500'}`}>
             3. Firma & Recepción
           </div>
         </div>
@@ -196,13 +196,13 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
                   Seleccionar Cliente
                 </label>
                 <select
                   value={selectedCustomerId}
                   onChange={(e) => setSelectedCustomerId(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-white border border-gray-200 rounded-md px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#714B67]"
                 >
                   {customers.map(c => (
                     <option key={c.id} value={c.id}>
@@ -213,13 +213,13 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
                   Seleccionar Equipo a Reparar
                 </label>
                 <select
                   value={selectedAssetId}
                   onChange={(e) => setSelectedAssetId(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-white border border-gray-200 rounded-md px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#714B67]"
                 >
                   {assets.map(a => (
                     <option key={a.id} value={a.id}>
@@ -230,7 +230,7 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
                   Código de Placa Base / Motherboard
                 </label>
                 <input
@@ -238,7 +238,7 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
                   value={motherboardModel}
                   onChange={(e) => setMotherboardModel(e.target.value)}
                   placeholder="Ej: LA-D871P, NM-A311, 820-00165..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-white border border-gray-200 rounded-md px-3.5 py-2.5 text-sm text-gray-900 font-mono focus:outline-none focus:border-[#714B67]"
                 />
               </div>
             </div>
@@ -248,60 +248,60 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
                   Síntomas Iniciales Reportados
                 </label>
                 <textarea
                   rows={3}
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-white border border-gray-200 rounded-md px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#714B67]"
                   placeholder="Describe la falla reportada por el cliente..."
                 />
               </div>
 
               {/* Physical Condition Inspection */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                   Estado Físico / Daños Cosméticos Preexistentes
                 </label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <label className="flex items-center space-x-2 bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={scratches} onChange={(e) => setScratches(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Rayones en tapa / chasis</span>
+                  <label className="flex items-center space-x-2 bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={scratches} onChange={(e) => setScratches(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Rayones en tapa / chasis</span>
                   </label>
-                  <label className="flex items-center space-x-2 bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={screenCracked} onChange={(e) => setScreenCracked(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Pantalla fisurada</span>
+                  <label className="flex items-center space-x-2 bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={screenCracked} onChange={(e) => setScreenCracked(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Pantalla fisurada</span>
                   </label>
-                  <label className="flex items-center space-x-2 bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={missingScrews} onChange={(e) => setMissingScrews(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Tornillos faltantes</span>
+                  <label className="flex items-center space-x-2 bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={missingScrews} onChange={(e) => setMissingScrews(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Tornillos faltantes</span>
                   </label>
-                  <label className="flex items-center space-x-2 bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={waterDamage} onChange={(e) => setWaterDamage(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Derrame de líquido</span>
+                  <label className="flex items-center space-x-2 bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={waterDamage} onChange={(e) => setWaterDamage(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Derrame de líquido</span>
                   </label>
                 </div>
               </div>
 
               {/* Accessories Received */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                   Accesorios Recibidos
                 </label>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <label className="flex items-center space-x-2 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={accCharger} onChange={(e) => setAccCharger(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Cargador Original</span>
+                  <label className="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={accCharger} onChange={(e) => setAccCharger(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Cargador Original</span>
                   </label>
-                  <label className="flex items-center space-x-2 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={accCase} onChange={(e) => setAccCase(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Funda / Maletín</span>
+                  <label className="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={accCase} onChange={(e) => setAccCase(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Funda / Maletín</span>
                   </label>
-                  <label className="flex items-center space-x-2 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 cursor-pointer">
-                    <input type="checkbox" checked={accCable} onChange={(e) => setAccCable(e.target.checked)} className="rounded text-cyan-500" />
-                    <span className="text-slate-300">Adaptadores</span>
+                  <label className="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-gray-200 cursor-pointer">
+                    <input type="checkbox" checked={accCable} onChange={(e) => setAccCable(e.target.checked)} className="rounded text-[#714B67]" />
+                    <span className="text-gray-700">Adaptadores</span>
                   </label>
                 </div>
               </div>
@@ -311,27 +311,27 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
           {/* STEP 3: Signature Canvas */}
           {step === 3 && (
             <div className="space-y-4">
-              <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs text-slate-400 space-y-1">
-                <p className="font-semibold text-slate-300">Términos del Servicio Técnico:</p>
+              <div className="bg-white/60 p-4 rounded-md border border-gray-200 text-xs text-gray-500 space-y-1">
+                <p className="font-semibold text-gray-700">Términos del Servicio Técnico:</p>
                 <p>El cliente autoriza el desmontaje y diagnóstico de microelectrónica. TallerTI no se responsabiliza por pérdida de información en discos dañados antes del ingreso.</p>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
-                    <PenTool className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center space-x-1.5">
+                    <PenTool className="w-3.5 h-3.5 text-[#714B67]" />
                     <span>Firma Digital del Cliente</span>
                   </label>
                   <button
                     onClick={clearSignature}
-                    className="text-[11px] text-slate-400 hover:text-white flex items-center space-x-1"
+                    className="text-[11px] text-gray-500 hover:text-gray-900 flex items-center space-x-1"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Limpiar Firma</span>
                   </button>
                 </div>
 
-                <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden touch-none flex justify-center">
+                <div className="bg-white border border-gray-200 rounded-md overflow-hidden touch-none flex justify-center">
                   <canvas
                     ref={canvasRef}
                     width={480}
@@ -343,10 +343,10 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
                     onTouchStart={startDrawing}
                     onTouchMove={draw}
                     onTouchEnd={stopDrawing}
-                    className="cursor-crosshair bg-slate-950"
+                    className="cursor-crosshair bg-white"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 text-center mt-1">
+                <p className="text-[11px] text-gray-500 text-center mt-1">
                   Firma directamente sobre el recuadro con el dedo o puntero del ratón.
                 </p>
               </div>
@@ -356,37 +356,37 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
           {/* STEP 4: Success & QR Thermal Label */}
           {step === 4 && createdOrder && (
             <div className="space-y-5 text-center py-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 flex items-center justify-center mx-auto">
                 <Check className="w-8 h-8" />
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-xl font-extrabold text-white">¡Orden de Taller Registrada!</h3>
-                <p className="text-sm font-mono text-cyan-400 font-bold">{createdOrder.orderNumber}</p>
+                <h3 className="text-xl font-semibold text-gray-900">¡Orden de Taller Registrada!</h3>
+                <p className="text-sm font-mono text-[#714B67] font-bold">{createdOrder.orderNumber}</p>
               </div>
 
-              <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 max-w-md mx-auto space-y-2 text-xs font-mono text-left">
+              <div className="bg-white p-4 rounded-md border border-gray-200 max-w-md mx-auto space-y-2 text-xs font-mono text-left">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Token de Seguimiento:</span>
-                  <strong className="text-white">{createdOrder.trackingToken}</strong>
+                  <span className="text-gray-500">Token de Seguimiento:</span>
+                  <strong className="text-gray-900">{createdOrder.trackingToken}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Enlace Público Live Tracking:</span>
-                  <strong className="text-cyan-400 truncate">/portal/track/{createdOrder.trackingToken}</strong>
+                  <span className="text-gray-500">Enlace Público Live Tracking:</span>
+                  <strong className="text-[#714B67] truncate">/portal/track/{createdOrder.trackingToken}</strong>
                 </div>
               </div>
 
               <div className="flex items-center justify-center space-x-3 pt-2">
                 <button
                   onClick={() => toast.info(`Enviando comando ESC/POS para orden ${createdOrder.orderNumber}...`, 'Impresora Térmica')}
-                  className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-xs font-bold"
+                  className="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 text-gray-900 px-4 py-2 rounded-md text-xs font-bold"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Imprimir Etiqueta Térmica QR</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-xl text-xs font-bold"
+                  className="bg-[#5d3d55] hover:bg-[#714B67] text-gray-900 px-5 py-2 rounded-md text-xs font-bold"
                 >
                   Finalizar
                 </button>
@@ -397,11 +397,11 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
 
         {/* Modal Footer Controls */}
         {step < 4 && (
-          <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between">
+          <div className="px-6 py-4 border-t border-gray-200 bg-white flex items-center justify-between">
             {step > 1 ? (
               <button
                 onClick={() => setStep(prev => prev - 1)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800"
+                className="px-4 py-2 rounded-md text-xs font-semibold text-gray-500 hover:text-gray-900 bg-gray-100"
               >
                 Anterior
               </button>
@@ -410,7 +410,7 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
             {step < 3 ? (
               <button
                 onClick={() => setStep(prev => prev + 1)}
-                className="flex items-center space-x-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-cyan-600 hover:bg-cyan-500 transition-all shadow-md shadow-cyan-600/30"
+                className="flex items-center space-x-1.5 px-5 py-2.5 rounded-md text-xs font-bold text-gray-900 bg-[#5d3d55] hover:bg-[#714B67] transition-all shadow-md"
               >
                 <span>Siguiente</span>
                 <ArrowRight className="w-4 h-4" />
@@ -419,7 +419,7 @@ export const WorkshopCheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onCl
               <button
                 onClick={handleSubmit}
                 disabled={loading}
-                className="flex items-center space-x-1.5 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 transition-all shadow-lg shadow-cyan-600/30"
+                className="flex items-center space-x-1.5 px-6 py-2.5 rounded-md text-xs font-bold text-white bg-[#714B67] transition-all shadow-sm"
               >
                 <Check className="w-4 h-4" />
                 <span>{loading ? 'Registrando...' : 'Confirmar Check-In'}</span>

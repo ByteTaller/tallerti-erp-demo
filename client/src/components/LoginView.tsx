@@ -16,19 +16,19 @@ export const LoginView: React.FC = () => {
     finally { setBusy(false); }
   };
   return (
-    <div className="h-screen w-screen bg-slate-950 flex items-center justify-center p-6">
-      <form onSubmit={submit} className="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+    <div className="h-screen w-screen bg-gray-100 flex items-center justify-center p-6">
+      <form onSubmit={submit} className="w-full max-w-sm bg-white border border-gray-200 rounded-md p-6 space-y-4">
         <div className="text-center space-y-1">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-brand-gradient flex items-center justify-center text-white font-black">BT</div>
-          <h1 className="text-lg font-bold text-slate-100">TallerTI ERP</h1>
-          <p className="text-xs text-slate-400">Inicia sesión con la cuenta que te entregó tu administrador. No hay cuentas ni contraseñas por defecto.</p>
+          <div className="w-12 h-12 mx-auto rounded-md bg-[#714B67] flex items-center justify-center text-white font-semibold">BT</div>
+          <h1 className="text-lg font-bold text-gray-900">TallerTI ERP</h1>
+          <p className="text-xs text-gray-500">Inicia sesión con la cuenta que te entregó tu administrador. No hay cuentas ni contraseñas por defecto.</p>
         </div>
         <input required value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder="Usuario o correo" autoComplete="username"
-          className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100" />
+          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900" />
         <input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" autoComplete="current-password"
-          className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100" />
-        {error && <p className="text-xs text-red-400">{error}</p>}
-        <button disabled={busy} className="w-full py-2 rounded-lg bg-brand-gradient text-white text-sm font-semibold disabled:opacity-50">
+          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900" />
+        {error && <p className="text-xs text-red-600">{error}</p>}
+        <button disabled={busy} className="w-full py-2 rounded-lg bg-[#714B67] text-white text-sm font-semibold disabled:opacity-50">
           {busy ? 'Entrando…' : 'Entrar'}
         </button>
       {isDemo && <button type="button" onClick={()=>demoLogin().catch((e:any)=>setError(e.message))}

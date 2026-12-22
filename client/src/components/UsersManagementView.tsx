@@ -102,37 +102,37 @@ export const UsersManagementView: React.FC = () => {
       case 'ADMIN':
         return {
           label: 'Administrador',
-          color: 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+          color: 'bg-rose-500/15 text-rose-600 border-rose-500/30'
         };
       case 'WORKSHOP_TECH':
         return {
           label: 'Técnico Taller',
-          color: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30'
+          color: 'bg-[#f3eef1] text-[#714B67] border-[#714B67]/25'
         };
       case 'FIELD_TECH':
         return {
           label: 'Técnico Campo',
-          color: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+          color: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30'
         };
       case 'DISPATCHER':
         return {
           label: 'Despachador / Mesa',
-          color: 'bg-purple-500/15 text-purple-400 border-purple-500/30'
+          color: 'bg-[#f3eef1] text-[#714B67] border-[#714B67]/25'
         };
       case 'BILLING':
         return {
           label: 'Facturación',
-          color: 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+          color: 'bg-amber-500/15 text-amber-600 border-amber-500/30'
         };
       case 'CLIENT':
         return {
           label: 'Cliente',
-          color: 'bg-slate-500/15 text-slate-300 border-slate-500/30'
+          color: 'bg-gray-400 text-gray-700 border-gray-300'
         };
       default:
         return {
           label: role,
-          color: 'bg-slate-500/15 text-slate-400 border-slate-500/30'
+          color: 'bg-gray-400 text-gray-500 border-gray-300'
         };
     }
   };
@@ -144,7 +144,7 @@ export const UsersManagementView: React.FC = () => {
       const res = await api.toggleUserStatus(user.id, newStatus);
       setUsers((prev) => prev.map((u) => u.id === user.id ? { ...u, isActive: res.user.isActive } : u));
       toast.success(
-        `Usuario ${user.fullName} ${newStatus ? 'activado' : 'suspendido'} exitosamente.`,
+        `Usuario ${user.fullName}${newStatus ? 'activado' : 'suspendido'} exitosamente.`,
         'Estado Actualizado'
       );
     } catch (err: any) {
@@ -327,26 +327,26 @@ export const UsersManagementView: React.FC = () => {
       />
 
       {/* Header Banner - Windows 11 Fluent Acrylic */}
-      <div className="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
-        <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="bg-gray-50/95 border border-gray-200 rounded-md p-6 md:p-8 shadow-sm relative overflow-hidden">
+        <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-[#f3eef1] rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-brand-gradient p-0.5 shadow-xl glow-brand shrink-0">
-              <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-white">
-                <Users className="w-7 h-7 text-cyan-400" />
+            <div className="w-14 h-14 rounded-md bg-white p-0.5 shadow-sm shrink-0">
+              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-gray-900">
+                <Users className="w-7 h-7 text-[#714B67]" />
               </div>
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="text-2xl md:text-3xl font-black text-white font-brand tracking-wide">
+                <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 font-brand tracking-wide">
                   Administración de Usuarios & Accesos
                 </h1>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold font-mono">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#f3eef1] text-[#714B67] border border-[#714B67]/25 font-bold font-mono">
                   Seguridad RBAC
                 </span>
               </div>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-gray-500 mt-1">
                 Control de credenciales, roles, técnicos de taller/campo y fotos de perfil subidas desde este equipo.
               </p>
             </div>
@@ -354,7 +354,7 @@ export const UsersManagementView: React.FC = () => {
 
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="flex items-center justify-center space-x-2 bg-brand-gradient hover:opacity-95 text-white px-6 py-3 rounded-2xl font-bold text-sm transition-all shadow-lg glow-brand hover:scale-[1.02] shrink-0"
+            className="flex items-center justify-center space-x-2 bg-[#714B67] hover:opacity-95 text-white px-6 py-3 rounded-md font-bold text-sm transition-all shadow-sm shrink-0"
           >
             <UserPlus className="w-4 h-4" />
             <span>Crear Nuevo Usuario</span>
@@ -362,41 +362,41 @@ export const UsersManagementView: React.FC = () => {
         </div>
 
         {/* Quick KPI Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-800/80">
-          <div className="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
-            <span className="text-xs text-slate-400 block font-medium">Total Usuarios</span>
-            <span className="text-2xl font-black text-white font-mono mt-1 block">{totalUsers}</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-gray-200">
+          <div className="bg-white/60 p-4 rounded-md border border-gray-200">
+            <span className="text-xs text-gray-500 block font-medium">Total Usuarios</span>
+            <span className="text-2xl font-semibold text-gray-900 font-mono mt-1 block">{totalUsers}</span>
           </div>
-          <div className="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
-            <span className="text-xs text-emerald-400 block font-medium">Usuarios Activos</span>
-            <span className="text-2xl font-black text-emerald-400 font-mono mt-1 block">{activeCount}</span>
+          <div className="bg-white/60 p-4 rounded-md border border-gray-200">
+            <span className="text-xs text-emerald-600 block font-medium">Usuarios Activos</span>
+            <span className="text-2xl font-semibold text-emerald-600 font-mono mt-1 block">{activeCount}</span>
           </div>
-          <div className="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
-            <span className="text-xs text-rose-400 block font-medium">Administradores</span>
-            <span className="text-2xl font-black text-rose-400 font-mono mt-1 block">{adminCount}</span>
+          <div className="bg-white/60 p-4 rounded-md border border-gray-200">
+            <span className="text-xs text-rose-600 block font-medium">Administradores</span>
+            <span className="text-2xl font-semibold text-rose-600 font-mono mt-1 block">{adminCount}</span>
           </div>
-          <div className="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
-            <span className="text-xs text-cyan-400 block font-medium">Técnicos de Taller / Campo</span>
-            <span className="text-2xl font-black text-cyan-400 font-mono mt-1 block">{techCount}</span>
+          <div className="bg-white/60 p-4 rounded-md border border-gray-200">
+            <span className="text-xs text-[#714B67] block font-medium">Técnicos de Taller / Campo</span>
+            <span className="text-2xl font-semibold text-[#714B67] font-mono mt-1 block">{techCount}</span>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white border border-gray-200 rounded-md p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar por nombre, usuario, correo electrónico o teléfono..."
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+            className="w-full bg-white border border-gray-200 rounded-md pl-10 pr-4 py-2 text-xs text-gray-900 placeholder-slate-500 focus:outline-none focus:border-[#714B67]"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -406,11 +406,11 @@ export const UsersManagementView: React.FC = () => {
         <div className="flex items-center space-x-3 w-full md:w-auto">
           {/* Role Filter */}
           <div className="flex items-center space-x-2">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
+            <Filter className="w-3.5 h-3.5 text-gray-500" />
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-slate-950 border border-slate-800 text-xs text-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500 font-medium"
+              className="bg-white border border-gray-200 text-xs text-gray-700 rounded-md px-3 py-2 focus:outline-none focus:border-[#714B67] font-medium"
             >
               <option value="ALL">Todos los Roles</option>
               <option value="ADMIN">Administradores</option>
@@ -426,7 +426,7 @@ export const UsersManagementView: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-slate-950 border border-slate-800 text-xs text-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500 font-medium"
+            className="bg-white border border-gray-200 text-xs text-gray-700 rounded-md px-3 py-2 focus:outline-none focus:border-[#714B67] font-medium"
           >
             <option value="ALL">Todos los Estados</option>
             <option value="ACTIVE">Solo Activos</option>
@@ -436,28 +436,28 @@ export const UsersManagementView: React.FC = () => {
           <button
             onClick={loadUsers}
             disabled={isLoading}
-            className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition-colors"
+            className="p-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md border border-gray-300 transition-colors"
             title="Recargar usuarios"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4${isLoading ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
 
       {/* Users Table / List */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-md shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 text-cyan-400 animate-spin" />
-            <p className="text-xs text-slate-400 font-mono">Cargando directorio de usuarios...</p>
+            <RefreshCw className="w-8 h-8 text-[#714B67] animate-spin" />
+            <p className="text-xs text-gray-500 font-mono">Cargando directorio de usuarios...</p>
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="py-16 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-slate-500">
+            <div className="w-12 h-12 rounded-full bg-gray-100 mx-auto flex items-center justify-center text-gray-500">
               <Users className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-white">No se encontraron usuarios</p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+            <p className="text-sm font-bold text-gray-900">No se encontraron usuarios</p>
+            <p className="text-xs text-gray-500 max-w-sm mx-auto">
               {searchQuery || roleFilter !== 'ALL' || statusFilter !== 'ALL'
                 ? 'Prueba modificando los filtros de búsqueda o restableciendo los criterios.'
                 : 'Empieza creando el primer usuario en la plataforma con el botón superior.'}
@@ -467,7 +467,7 @@ export const UsersManagementView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-slate-950/50 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-gray-200 bg-gray-500 text-[11px] font-bold uppercase tracking-wider text-gray-500">
                   <th className="py-4 px-6">Usuario & Foto</th>
                   <th className="py-4 px-4">Nombre Completo</th>
                   <th className="py-4 px-4">Contacto</th>
@@ -476,7 +476,7 @@ export const UsersManagementView: React.FC = () => {
                   <th className="py-4 px-6 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-xs">
+              <tbody className="divide-y divide-gray-200 text-xs">
                 {filteredUsers.map((user) => {
                   const roleBadge = getRoleBadge(user.role);
                   const isActive = Boolean(user.isActive);
@@ -485,13 +485,13 @@ export const UsersManagementView: React.FC = () => {
                   return (
                     <tr 
                       key={user.id} 
-                      className={`hover:bg-slate-800/40 transition-colors group ${!isActive ? 'opacity-60 bg-slate-950/20' : ''}`}
+                      className={`hover:bg-gray-100/40 transition-colors group ${!isActive ? 'opacity-60 bg-[#f3eef1]' : ''}`}
                     >
                       {/* Avatar & Username */}
                       <td className="py-4 px-6">
                         <div className="flex items-center space-x-3">
                           <div className="relative group/avatar shrink-0">
-                            <div className="w-11 h-11 rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 flex items-center justify-center shadow-md">
+                            <div className="w-11 h-11 rounded-md overflow-hidden bg-gray-100 border border-gray-300 flex items-center justify-center shadow-md">
                               {user.avatarUrl ? (
                                 <img
                                   src={user.avatarUrl}
@@ -499,7 +499,7 @@ export const UsersManagementView: React.FC = () => {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full bg-gradient-to-tr from-cyan-600 to-blue-700 flex items-center justify-center text-white font-bold text-sm">
+                                <div className="w-full h-full bg-[#714B67] flex items-center justify-center text-white font-bold text-sm">
                                   {user.fullName.charAt(0).toUpperCase()}
                                 </div>
                               )}
@@ -510,22 +510,22 @@ export const UsersManagementView: React.FC = () => {
                               type="button"
                               onClick={() => handleTriggerRowAvatarUpload(user.id)}
                               disabled={isUploadingThis}
-                              className="absolute inset-0 bg-black/60 rounded-2xl opacity-0 group-hover/avatar:opacity-100 flex items-center justify-center text-white transition-opacity shadow-sm"
+                              className="absolute inset-0 bg-black/60 rounded-md opacity-0 group-hover/avatar:opacity-100 flex items-center justify-center text-white transition-opacity shadow-sm"
                               title="Subir foto desde tu PC"
                             >
                               {isUploadingThis ? (
-                                <RefreshCw className="w-4 h-4 animate-spin text-cyan-400" />
+                                <RefreshCw className="w-4 h-4 animate-spin text-[#714B67]" />
                               ) : (
-                                <Camera className="w-4 h-4 text-cyan-300" />
+                                <Camera className="w-4 h-4 text-[#714B67]" />
                               )}
                             </button>
                           </div>
 
                           <div>
-                            <span className="font-mono font-bold text-white block">
+                            <span className="font-mono font-bold text-gray-900 block">
                               @{user.username}
                             </span>
-                            <span className="text-[10px] text-slate-500 font-mono">
+                            <span className="text-[10px] text-gray-500 font-mono">
                               ID: {user.id.substring(0, 8)}...
                             </span>
                           </div>
@@ -534,20 +534,20 @@ export const UsersManagementView: React.FC = () => {
 
                       {/* Full Name */}
                       <td className="py-4 px-4">
-                        <span className="font-bold text-slate-200 block text-sm">
+                        <span className="font-bold text-gray-800 block text-sm">
                           {user.fullName}
                         </span>
                       </td>
 
                       {/* Contact Info */}
                       <td className="py-4 px-4 space-y-1">
-                        <div className="flex items-center space-x-1.5 text-slate-300">
-                          <Mail className="w-3.5 h-3.5 text-slate-500" />
+                        <div className="flex items-center space-x-1.5 text-gray-700">
+                          <Mail className="w-3.5 h-3.5 text-gray-500" />
                           <span className="font-mono text-[11px]">{user.email}</span>
                         </div>
                         {user.phone && (
-                          <div className="flex items-center space-x-1.5 text-slate-400">
-                            <Phone className="w-3.5 h-3.5 text-slate-500" />
+                          <div className="flex items-center space-x-1.5 text-gray-500">
+                            <Phone className="w-3.5 h-3.5 text-gray-500" />
                             <span className="font-mono text-[11px]">{user.phone}</span>
                           </div>
                         )}
@@ -568,8 +568,8 @@ export const UsersManagementView: React.FC = () => {
                           onClick={() => handleToggleStatus(user)}
                           className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${
                             isActive
-                              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25'
-                              : 'bg-rose-500/15 text-rose-400 border-rose-500/30 hover:bg-rose-500/25'
+                              ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/25'
+                              : 'bg-rose-500/15 text-rose-600 border-rose-500/30 hover:bg-rose-500/25'
                           }`}
                           title="Haga clic para alternar estado activo/inactivo"
                         >
@@ -593,7 +593,7 @@ export const UsersManagementView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleTriggerRowAvatarUpload(user.id)}
-                          className="p-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 rounded-lg border border-slate-700 transition-colors"
+                          className="p-1.5 bg-gray-100 hover:bg-gray-200 text-[#714B67] rounded-lg border border-gray-300 transition-colors"
                           title="Cambiar foto de perfil desde PC"
                         >
                           <Upload className="w-3.5 h-3.5" />
@@ -603,7 +603,7 @@ export const UsersManagementView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(user)}
-                          className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition-colors"
+                          className="p-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg border border-gray-300 transition-colors"
                           title="Editar usuario"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -613,7 +613,7 @@ export const UsersManagementView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleDeleteUser(user)}
-                          className="p-1.5 bg-slate-800 hover:bg-rose-900/40 text-rose-400 rounded-lg border border-slate-700 hover:border-rose-500/40 transition-colors"
+                          className="p-1.5 bg-gray-100 hover:bg-rose-900/40 text-rose-600 rounded-lg border border-gray-300 hover:border-rose-500/40 transition-colors"
                           title="Eliminar usuario"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -631,20 +631,20 @@ export const UsersManagementView: React.FC = () => {
       {/* MODAL: CREATE USER */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div className="bg-white border border-gray-200 rounded-md max-w-lg w-full p-6 md:p-8 shadow-sm relative overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-4 border-b border-gray-200">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="w-10 h-10 rounded-md bg-[#f3eef1] flex items-center justify-center text-[#714B67]">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Registrar Nuevo Usuario</h3>
-                  <p className="text-xs text-slate-400">Acceso a la plataforma y credenciales</p>
+                  <h3 className="text-lg font-bold text-gray-900">Registrar Nuevo Usuario</h3>
+                  <p className="text-xs text-gray-500">Acceso a la plataforma y credenciales</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsCreateModalOpen(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg"
+                className="text-gray-500 hover:text-gray-900 p-1 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -652,19 +652,19 @@ export const UsersManagementView: React.FC = () => {
 
             <form onSubmit={handleCreateUser} className="space-y-4 mt-5">
               {/* Avatar Selection from PC */}
-              <div className="flex items-center space-x-4 p-3 bg-slate-950/70 rounded-2xl border border-slate-800">
-                <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+              <div className="flex items-center space-x-4 p-3 bg-white/70 rounded-md border border-gray-200">
+                <div className="w-14 h-14 rounded-md bg-white border border-gray-300 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                   {createForm.avatarPreview ? (
                     <img src={createForm.avatarPreview} alt="Preview" className="w-full h-full object-cover" />
                   ) : (
-                    <User className="w-6 h-6 text-slate-500" />
+                    <User className="w-6 h-6 text-gray-500" />
                   )}
                 </div>
                 <div className="flex-1">
-                  <label className="text-xs font-bold text-slate-200 block">Foto de Perfil (Opcional)</label>
-                  <p className="text-[11px] text-slate-400 mb-2">Sube una imagen desde tu PC local</p>
-                  <label className="cursor-pointer inline-flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-700">
-                    <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-xs font-bold text-gray-800 block">Foto de Perfil (Opcional)</label>
+                  <p className="text-[11px] text-gray-500 mb-2">Sube una imagen desde tu PC local</p>
+                  <label className="cursor-pointer inline-flex items-center space-x-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-md text-xs font-medium border border-gray-300">
+                    <Upload className="w-3.5 h-3.5 text-[#714B67]" />
                     <span>Seleccionar Archivo...</span>
                     <input
                       type="file"
@@ -688,25 +688,25 @@ export const UsersManagementView: React.FC = () => {
               {/* Full Name & Username */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Nombre Completo *</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Nombre Completo *</label>
                   <input
                     type="text"
                     required
                     value={createForm.fullName}
                     onChange={(e) => setCreateForm({ ...createForm, fullName: e.target.value })}
                     placeholder="Ej: Carlos Mendoza"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Usuario (Username) *</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Usuario (Username) *</label>
                   <input
                     type="text"
                     required
                     value={createForm.username}
                     onChange={(e) => setCreateForm({ ...createForm, username: e.target.value })}
                     placeholder="Ej: cmendoza"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67] font-mono"
                   />
                 </div>
               </div>
@@ -714,24 +714,24 @@ export const UsersManagementView: React.FC = () => {
               {/* Email & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Correo Electrónico *</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Correo Electrónico *</label>
                   <input
                     type="email"
                     required
                     value={createForm.email}
                     onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
                     placeholder="carlos@bytetaller.com"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Teléfono Móvil</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Teléfono Móvil</label>
                   <input
                     type="tel"
                     value={createForm.phone}
                     onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
                     placeholder="+58 412 1234567"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67] font-mono"
                   />
                 </div>
               </div>
@@ -739,22 +739,22 @@ export const UsersManagementView: React.FC = () => {
               {/* Password & Role */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Contraseña Inicial *</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Contraseña Inicial *</label>
                   <input
                     type="password"
                     required
                     value={createForm.password}
                     onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
                     placeholder="Mínimo 6 caracteres"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Rol de Usuario *</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Rol de Usuario *</label>
                   <select
                     value={createForm.role}
                     onChange={(e) => setCreateForm({ ...createForm, role: e.target.value as any })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   >
                     <option value="WORKSHOP_TECH">Técnico de Taller</option>
                     <option value="FIELD_TECH">Técnico de Campo</option>
@@ -767,18 +767,18 @@ export const UsersManagementView: React.FC = () => {
               </div>
 
               {/* Buttons */}
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-gray-200">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md text-xs font-bold transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingUser}
-                  className="flex items-center space-x-2 bg-brand-gradient hover:opacity-90 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-lg glow-brand"
+                  className="flex items-center space-x-2 bg-[#714B67] hover:opacity-90 text-white px-5 py-2 rounded-md text-xs font-bold transition-all shadow-sm"
                 >
                   {isSavingUser ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                   <span>Guardar Usuario</span>
@@ -792,20 +792,20 @@ export const UsersManagementView: React.FC = () => {
       {/* MODAL: EDIT USER */}
       {editingUser && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div className="bg-white border border-gray-200 rounded-md max-w-lg w-full p-6 md:p-8 shadow-sm relative overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-4 border-b border-gray-200">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="w-10 h-10 rounded-md bg-[#f3eef1] flex items-center justify-center text-[#714B67]">
                   <Edit3 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Editar Usuario @{editingUser.username}</h3>
-                  <p className="text-xs text-slate-400">Modificar permisos, foto o restablecer contraseña</p>
+                  <h3 className="text-lg font-bold text-gray-900">Editar Usuario @{editingUser.username}</h3>
+                  <p className="text-xs text-gray-500">Modificar permisos, foto o restablecer contraseña</p>
                 </div>
               </div>
               <button
                 onClick={() => setEditingUser(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg"
+                className="text-gray-500 hover:text-gray-900 p-1 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -813,19 +813,19 @@ export const UsersManagementView: React.FC = () => {
 
             <form onSubmit={handleUpdateUser} className="space-y-4 mt-5">
               {/* Avatar Update from PC */}
-              <div className="flex items-center space-x-4 p-3 bg-slate-950/70 rounded-2xl border border-slate-800">
-                <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+              <div className="flex items-center space-x-4 p-3 bg-white/70 rounded-md border border-gray-200">
+                <div className="w-14 h-14 rounded-md bg-white border border-gray-300 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                   {editForm.avatarPreview ? (
                     <img src={editForm.avatarPreview} alt="Preview" className="w-full h-full object-cover" />
                   ) : (
-                    <User className="w-6 h-6 text-slate-500" />
+                    <User className="w-6 h-6 text-gray-500" />
                   )}
                 </div>
                 <div className="flex-1">
-                  <label className="text-xs font-bold text-slate-200 block">Actualizar Foto de Perfil</label>
-                  <p className="text-[11px] text-slate-400 mb-2">Selecciona un archivo desde tu PC</p>
-                  <label className="cursor-pointer inline-flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-700">
-                    <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-xs font-bold text-gray-800 block">Actualizar Foto de Perfil</label>
+                  <p className="text-[11px] text-gray-500 mb-2">Selecciona un archivo desde tu PC</p>
+                  <label className="cursor-pointer inline-flex items-center space-x-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-md text-xs font-medium border border-gray-300">
+                    <Upload className="w-3.5 h-3.5 text-[#714B67]" />
                     <span>Examinar nueva foto...</span>
                     <input
                       type="file"
@@ -849,23 +849,23 @@ export const UsersManagementView: React.FC = () => {
               {/* Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Nombre Completo</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Nombre Completo</label>
                   <input
                     type="text"
                     required
                     value={editForm.fullName}
                     onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Correo Electrónico</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Correo Electrónico</label>
                   <input
                     type="email"
                     required
                     value={editForm.email}
                     onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   />
                 </div>
               </div>
@@ -873,20 +873,20 @@ export const UsersManagementView: React.FC = () => {
               {/* Phone & Role */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Teléfono</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Teléfono</label>
                   <input
                     type="tel"
                     value={editForm.phone}
                     onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67] font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Rol en el Sistema</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">Rol en el Sistema</label>
                   <select
                     value={editForm.role}
                     onChange={(e) => setEditForm({ ...editForm, role: e.target.value as any })}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67]"
                   >
                     <option value="WORKSHOP_TECH">Técnico de Taller</option>
                     <option value="FIELD_TECH">Técnico de Campo</option>
@@ -900,8 +900,8 @@ export const UsersManagementView: React.FC = () => {
 
               {/* Password (Optional reset) */}
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-1 flex items-center space-x-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                <label className="text-xs font-bold text-gray-700 block mb-1 flex items-center space-x-1.5">
+                  <KeyRound className="w-3.5 h-3.5 text-amber-600" />
                   <span>Restablecer Contraseña (Opcional)</span>
                 </label>
                 <input
@@ -909,25 +909,25 @@ export const UsersManagementView: React.FC = () => {
                   value={editForm.password}
                   onChange={(e) => setEditForm({ ...editForm, password: e.target.value })}
                   placeholder="Dejar en blanco para mantener la contraseña actual"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                  className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#714B67] font-mono"
                 />
               </div>
 
               {/* Status Switch */}
-              <div className="flex items-center justify-between p-3 bg-slate-950/70 rounded-xl border border-slate-800">
+              <div className="flex items-center justify-between p-3 bg-white/70 rounded-md border border-gray-200">
                 <div>
-                  <span className="text-xs font-bold text-slate-200 block">Estado del Usuario</span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs font-bold text-gray-800 block">Estado del Usuario</span>
+                  <span className="text-[11px] text-gray-500">
                     {editForm.isActive ? 'Usuario habilitado para iniciar sesión' : 'Acceso bloqueado'}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setEditForm({ ...editForm, isActive: !editForm.isActive })}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold border transition-colors ${
                     editForm.isActive
-                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                      : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                      ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/40'
+                      : 'bg-rose-500/20 text-rose-600 border-rose-500/40'
                   }`}
                 >
                   {editForm.isActive ? 'Activo' : 'Suspendido'}
@@ -935,18 +935,18 @@ export const UsersManagementView: React.FC = () => {
               </div>
 
               {/* Buttons */}
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-gray-200">
                 <button
                   type="button"
                   onClick={() => setEditingUser(null)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md text-xs font-bold transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingUser}
-                  className="flex items-center space-x-2 bg-brand-gradient hover:opacity-90 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-lg glow-brand"
+                  className="flex items-center space-x-2 bg-[#714B67] hover:opacity-90 text-white px-5 py-2 rounded-md text-xs font-bold transition-all shadow-sm"
                 >
                   {isSavingUser ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                   <span>Guardar Cambios</span>

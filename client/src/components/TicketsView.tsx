@@ -86,36 +86,36 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
   });
 
   const modeBadges: Record<ServiceMode, { label: string; color: string; icon: any }> = {
-    REMOTE: { label: 'Soporte Remoto', color: 'bg-blue-500/20 text-blue-300 border-blue-500/30', icon: Radio },
-    ON_SITE: { label: 'Visita Campo (FSM)', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', icon: Shield },
-    WORKSHOP: { label: 'Taller Laboratorio', color: 'bg-amber-500/20 text-amber-300 border-amber-500/30', icon: Wrench },
+    REMOTE: { label: 'Soporte Remoto', color: 'bg-[#f3eef1] text-[#714B67] border-[#714B67]/25', icon: Radio },
+    ON_SITE: { label: 'Visita Campo (FSM)', color: 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30', icon: Shield },
+    WORKSHOP: { label: 'Taller Laboratorio', color: 'bg-amber-500/20 text-amber-600 border-amber-500/30', icon: Wrench },
   };
 
   const priorityColors: Record<string, string> = {
-    CRITICAL: 'text-rose-400 bg-rose-500/20 border-rose-500/30 font-black',
-    HIGH: 'text-amber-400 bg-amber-500/20 border-amber-500/30 font-bold',
-    MEDIUM: 'text-cyan-400 bg-cyan-500/20 border-cyan-500/30 font-medium',
-    LOW: 'text-slate-400 bg-slate-800 border-slate-700'
+    CRITICAL: 'text-rose-600 bg-rose-500/20 border-rose-500/30 font-semibold',
+    HIGH: 'text-amber-600 bg-amber-500/20 border-amber-500/30 font-bold',
+    MEDIUM: 'text-[#714B67] bg-[#f3eef1] border-[#714B67]/25 font-medium',
+    LOW: 'text-gray-500 bg-gray-100 border-gray-300'
   };
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-gray-200 p-5 rounded-md">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div className="w-10 h-10 rounded-md bg-[#f3eef1] border border-[#714B67]/25 flex items-center justify-center text-[#714B67]">
             <TicketIcon className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">Mesa de Ayuda & Service Desk Omnicanal</h1>
-            <p className="text-xs text-slate-400">
+            <h1 className="text-xl font-bold text-gray-900">Mesa de Ayuda & Service Desk Omnicanal</h1>
+            <p className="text-xs text-gray-500">
               Gestión centralizada de incidencias remotas (RustDesk), visitas en campo (FSM) e ingresos a taller.
             </p>
           </div>
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center space-x-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+        <div className="flex items-center space-x-1.5 bg-white p-1.5 rounded-md border border-gray-200">
           {[
             { id: 'ALL', label: 'Todos' },
             { id: 'REMOTE', label: 'Remoto' },
@@ -126,7 +126,7 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
               key={f.id}
               onClick={() => setFilterMode(f.id)}
               className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${
-                filterMode === f.id ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                filterMode === f.id ? 'bg-[#5d3d55] text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'
               }`}
             >
               {f.label}
@@ -138,16 +138,16 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
       {/* Main Grid: Ticket List + Ticket Details with Chat */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 1 Col: Tickets List */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 flex flex-col max-h-[700px]">
+        <div className="bg-white border border-gray-200 rounded-md p-4 space-y-3 flex flex-col max-h-[700px]">
           {/* Search bar */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-gray-500" />
             <input
               type="text"
               placeholder="Buscar por ticket, cliente o falla..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-white border border-gray-200 rounded-md pl-9 pr-3 py-2 text-xs text-gray-900 placeholder-slate-500 focus:outline-none focus:border-[#714B67]"
             />
           </div>
 
@@ -161,28 +161,28 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
                 <div
                   key={t.id}
                   onClick={() => loadTicketDetails(t.id)}
-                  className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-md border cursor-pointer transition-all ${
                     isSelected
-                      ? 'bg-slate-800 border-cyan-500 shadow-md shadow-cyan-500/10'
-                      : 'bg-slate-950/60 border-slate-800/80 hover:bg-slate-800/40'
+                      ? 'bg-gray-100 border-[#714B67] shadow-md'
+                      : 'bg-white/60 border-gray-200 hover:bg-gray-100/40'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-mono font-bold text-cyan-400">{t.ticketNumber}</span>
+                    <span className="text-xs font-mono font-bold text-[#714B67]">{t.ticketNumber}</span>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full border ${priorityColors[t.priority]}`}>
                       {t.priority}
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-semibold text-white line-clamp-1">{t.title}</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">{t.customerName}</p>
+                  <h4 className="text-sm font-semibold text-gray-900 line-clamp-1">{t.title}</h4>
+                  <p className="text-xs text-gray-500 mt-0.5">{t.customerName}</p>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-800/60 mt-2 text-[11px]">
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-200 mt-2 text-[11px]">
                     <span className={`flex items-center space-x-1 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${mode.color}`}>
                       <ModeIcon className="w-3 h-3" />
                       <span>{mode.label}</span>
                     </span>
-                    <span className="text-slate-400 font-mono">{t.status}</span>
+                    <span className="text-gray-500 font-mono">{t.status}</span>
                   </div>
                 </div>
               );
@@ -192,19 +192,19 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
 
         {/* Right 2 Cols: Ticket Workspace & Conversation */}
         {selectedTicket ? (
-          <div className="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-6 flex flex-col justify-between shadow-xl">
+          <div className="lg:col-span-2 bg-white border border-gray-200 rounded-md p-6 space-y-6 flex flex-col justify-between shadow-sm">
             <div className="space-y-5">
               {/* Ticket Top Meta */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-xs font-mono font-black text-cyan-400 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">
+                    <span className="text-xs font-mono font-semibold text-[#714B67] px-2 py-0.5 rounded bg-[#f3eef1] border border-[#714B67]/25">
                       {selectedTicket.ticketNumber}
                     </span>
-                    <h2 className="text-lg font-bold text-white">{selectedTicket.title}</h2>
+                    <h2 className="text-lg font-bold text-gray-900">{selectedTicket.title}</h2>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Cliente: <strong className="text-slate-200">{selectedTicket.customerName}</strong> ({selectedTicket.customerPhone}) • Equipo: {selectedTicket.assetBrand} {selectedTicket.assetModel || 'Hardware General'}
+                  <p className="text-xs text-gray-500 mt-1">
+                    Cliente: <strong className="text-gray-800">{selectedTicket.customerName}</strong> ({selectedTicket.customerPhone}) • Equipo: {selectedTicket.assetBrand} {selectedTicket.assetModel || 'Hardware General'}
                   </p>
                 </div>
 
@@ -212,7 +212,7 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
                 <select
                   value={selectedTicket.status}
                   onChange={(e) => handleStatusChange(e.target.value as TicketStatus)}
-                  className="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
+                  className="bg-white border border-gray-300 text-gray-900 text-xs font-bold rounded-md px-3 py-2 focus:outline-none focus:border-[#714B67]"
                 >
                   <option value="OPEN">Abierto (Open)</option>
                   <option value="IN_PROGRESS">En Progreso</option>
@@ -226,14 +226,14 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
 
               {/* Remote Session / RustDesk Card if REMOTE mode */}
               {selectedTicket.serviceMode === 'REMOTE' && selectedTicket.remoteSessionCode && (
-                <div className="p-4 bg-blue-950/40 border border-blue-800/40 rounded-xl flex items-center justify-between">
+                <div className="p-4 bg-[#f3eef1] border border-[#714B67]/25 rounded-md flex items-center justify-between">
                   <div className="space-y-1">
-                    <div className="flex items-center space-x-2 text-xs font-bold text-blue-400">
+                    <div className="flex items-center space-x-2 text-xs font-bold text-[#714B67]">
                       <Radio className="w-4 h-4 animate-pulse" />
                       <span>Sesión de Soporte Remoto RustDesk</span>
                     </div>
-                    <p className="text-xs text-slate-300">
-                      Código de Conexión Rápida: <strong className="font-mono text-white text-sm bg-slate-950 px-2 py-0.5 rounded border border-blue-900">{selectedTicket.remoteSessionCode}</strong>
+                    <p className="text-xs text-gray-700">
+                      Código de Conexión Rápida: <strong className="font-mono text-gray-900 text-sm bg-white px-2 py-0.5 rounded border border-[#714B67]">{selectedTicket.remoteSessionCode}</strong>
                     </p>
                   </div>
 
@@ -241,7 +241,7 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
                     href={selectedTicket.remoteSessionUrl || '#'}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
+                    className="flex items-center space-x-1.5 bg-[#5d3d55] hover:bg-[#714B67] text-gray-900 px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
                   >
                     <span>Lanzar RustDesk</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -251,12 +251,12 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
 
               {/* AI Triage Card */}
               {selectedTicket.aiClassification && (
-                <div className="p-3.5 bg-purple-950/30 border border-purple-800/30 rounded-xl space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between text-purple-300 font-bold">
+                <div className="p-3.5 bg-[#f3eef1] border border-[#714B67]/25 rounded-md space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between text-[#714B67] font-bold">
                     <span>Clasificación Inteligente IA (Triage):</span>
                     <span className="font-mono">{selectedTicket.aiClassification.category || 'GENERAL_TI'}</span>
                   </div>
-                  <p className="text-slate-300">
+                  <p className="text-gray-700">
                     {selectedTicket.aiClassification.likelyRootCause || 'Diagnóstico preliminar procesado por modelo RAG.'}
                   </p>
                 </div>
@@ -264,23 +264,23 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
 
               {/* Conversation Log */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                   Bitácora de Comunicación & Mensajes
                 </h4>
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3 max-h-64 overflow-y-auto">
+                <div className="bg-white p-4 rounded-md border border-gray-200 space-y-3 max-h-64 overflow-y-auto">
                   {selectedTicket.messages?.map((msg) => (
                     <div
                       key={msg.id}
-                      className={`p-3 rounded-xl text-xs space-y-1 ${
+                      className={`p-3 rounded-md text-xs space-y-1${
                         msg.isInternal
                           ? 'bg-amber-500/10 border border-amber-500/20 text-amber-200'
                           : msg.senderType === 'CUSTOMER'
-                          ? 'bg-slate-900 border border-slate-800 text-slate-200'
-                          : 'bg-cyan-950/40 border border-cyan-800/30 text-cyan-200'
+                          ? 'bg-white border border-gray-200 text-gray-800'
+                          : 'bg-[#f3eef1] border border-[#714B67]/25 text-[#714B67]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[10px] opacity-70">
-                        <strong>{msg.isInternal ? '🔒 NOTA INTERNA DE TÉCNICO' : msg.senderType}</strong>
+                        <strong>{msg.isInternal ? ' NOTA INTERNA DE TÉCNICO' : msg.senderType}</strong>
                         <span>{new Date(msg.createdAt).toLocaleTimeString()}</span>
                       </div>
                       <p className="whitespace-pre-line leading-relaxed">{msg.message}</p>
@@ -291,9 +291,9 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
             </div>
 
             {/* Message Input Box */}
-            <form onSubmit={handleSendMessage} className="space-y-2 pt-3 border-t border-slate-800">
+            <form onSubmit={handleSendMessage} className="space-y-2 pt-3 border-t border-gray-200">
               <div className="flex items-center space-x-2">
-                <label className="flex items-center space-x-1.5 text-xs text-amber-400 cursor-pointer">
+                <label className="flex items-center space-x-1.5 text-xs text-amber-600 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isInternalNote}
@@ -310,11 +310,11 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
                   placeholder="Escribe una respuesta al cliente o nota técnica..."
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  className="flex-1 bg-white border border-gray-200 rounded-md px-4 py-2.5 text-xs text-gray-900 placeholder-slate-500 focus:outline-none focus:border-[#714B67]"
                 />
                 <button
                   type="submit"
-                  className="flex items-center space-x-1.5 px-4 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold text-xs transition-all shadow-md shadow-cyan-600/20"
+                  className="flex items-center space-x-1.5 px-4 py-2.5 bg-[#5d3d55] hover:bg-[#714B67] text-gray-900 rounded-md font-bold text-xs transition-all shadow-md"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Enviar</span>
@@ -323,7 +323,7 @@ export const TicketsView: React.FC<TicketsViewProps> = ({ onOpenNewTicket, onOpe
             </form>
           </div>
         ) : (
-          <div className="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-12 text-center text-slate-500">
+          <div className="lg:col-span-2 bg-white border border-gray-200 rounded-md p-12 text-center text-gray-500">
             Selecciona un ticket para ver los detalles y el historial de mensajes.
           </div>
         )}

@@ -63,10 +63,10 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
   });
 
   const getTypeColor = (type: string, isSelected: boolean) => {
-    if (isSelected) return 'fill-cyan-400 stroke-white stroke-2 shadow-lg shadow-cyan-400';
+    if (isSelected) return 'fill-[#714B67] stroke-white stroke-2 shadow-sm';
     switch (type) {
       case 'IC': return 'fill-purple-600/80 stroke-purple-400 hover:fill-purple-500';
-      case 'MOSFET': return 'fill-blue-600/80 stroke-blue-400 hover:fill-blue-500';
+      case 'MOSFET': return 'fill-[#714B67] stroke-[#714B67] hover:fill-[#714B67]';
       case 'COIL': return 'fill-amber-600/80 stroke-amber-400 hover:fill-amber-500';
       case 'CAPACITOR': return 'fill-rose-600/80 stroke-rose-400 hover:fill-rose-500';
       case 'RESISTOR': return 'fill-emerald-600/80 stroke-emerald-400 hover:fill-emerald-500';
@@ -79,19 +79,19 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {/* Top Selector Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-gray-200 p-5 rounded-md">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div className="w-10 h-10 rounded-md bg-[#f3eef1] border border-[#714B67]/25 flex items-center justify-center text-[#714B67]">
             <Binary className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white flex items-center space-x-2">
+            <h1 className="text-xl font-bold text-gray-900 flex items-center space-x-2">
               <span>Visor CAD Boardview & Esquemáticos</span>
-              <span className="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded border border-purple-500/30 font-mono">
+              <span className="text-xs bg-[#f3eef1] text-[#714B67] px-2 py-0.5 rounded border border-[#714B67]/25 font-mono">
                 Visor de placas ByteTaller
               </span>
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-gray-500">
               Explorador interactivo de pistas, pines y rieles de alimentación para laboratorio de microelectrónica.
             </p>
           </div>
@@ -99,11 +99,11 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
 
         {/* Motherboard Selector */}
         <div className="flex items-center space-x-3">
-          <label className="text-xs font-semibold text-slate-400">Placa Base:</label>
+          <label className="text-xs font-semibold text-gray-500">Placa Base:</label>
           <select
             value={selectedMb?.codeName || ''}
             onChange={(e) => handleSelectMb(e.target.value)}
-            className="bg-slate-800 border border-slate-700 text-white text-sm font-mono font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
+            className="bg-gray-100 border border-gray-300 text-gray-900 text-sm font-mono font-bold rounded-md px-3 py-2 focus:outline-none focus:border-[#714B67]"
           >
             {motherboards.map(mb => (
               <option key={mb.id} value={mb.codeName}>
@@ -117,29 +117,29 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
       {/* Main Boardview Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left 3 Cols: Interactive Motherboard Canvas */}
-        <div className="lg:col-span-3 bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col relative overflow-hidden shadow-2xl min-h-[550px]">
+        <div className="lg:col-span-3 bg-white border border-gray-200 rounded-md p-4 flex flex-col relative overflow-hidden shadow-sm min-h-[550px]">
           {/* Controls Bar */}
-          <div className="flex items-center justify-between z-10 pb-3 border-b border-slate-900">
+          <div className="flex items-center justify-between z-10 pb-3 border-b border-gray-200">
             <div className="flex items-center space-x-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-gray-500" />
                 <input
                   type="text"
                   placeholder="Buscar componente (PU401, PC412, +3V)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-slate-900 border border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-64"
+                  className="bg-white border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-gray-800 placeholder-slate-500 focus:outline-none focus:border-[#714B67] w-64"
                 />
               </div>
 
               {/* Filter Pills */}
-              <div className="hidden sm:flex items-center space-x-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+              <div className="hidden sm:flex items-center space-x-1 bg-white p-1 rounded-lg border border-gray-200">
                 {['ALL', 'IC', 'MOSFET', 'COIL', 'CAPACITOR'].map(f => (
                   <button
                     key={f}
                     onClick={() => setFilterType(f)}
                     className={`text-[10px] font-bold px-2 py-1 rounded transition-all ${
-                      filterType === f ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-white'
+                      filterType === f ? 'bg-[#5d3d55] text-gray-900' : 'text-gray-500 hover:text-gray-900'
                     }`}
                   >
                     {f}
@@ -152,22 +152,22 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
             <div className="flex items-center space-x-1.5">
               <button
                 onClick={() => setZoom(prev => Math.max(0.6, prev - 0.2))}
-                className="p-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800"
+                className="p-1.5 bg-white hover:bg-gray-100 text-gray-700 rounded-lg border border-gray-200"
                 title="Alejar"
               >
                 <ZoomOut className="w-4 h-4" />
               </button>
-              <span className="text-xs font-mono text-slate-400 px-1">{(zoom * 100).toFixed(0)}%</span>
+              <span className="text-xs font-mono text-gray-500 px-1">{(zoom * 100).toFixed(0)}%</span>
               <button
                 onClick={() => setZoom(prev => Math.min(2.5, prev + 0.2))}
-                className="p-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800"
+                className="p-1.5 bg-white hover:bg-gray-100 text-gray-700 rounded-lg border border-gray-200"
                 title="Acercar"
               >
                 <ZoomIn className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setZoom(1.2)}
-                className="p-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800"
+                className="p-1.5 bg-white hover:bg-gray-100 text-gray-700 rounded-lg border border-gray-200"
                 title="Resetear vista"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -176,13 +176,13 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
           </div>
 
           {/* SVG Boardview PCB Canvas */}
-          <div className="flex-1 flex items-center justify-center p-4 bg-[#0a0f1d] rounded-xl my-2 overflow-auto border border-slate-900">
+          <div className="flex-1 flex items-center justify-center p-4 bg-[#0a0f1d] rounded-md my-2 overflow-auto border border-gray-200">
             <svg
               viewBox="0 0 520 320"
               className="transition-transform duration-200"
               style={{
-                width: `${520 * zoom}px`,
-                height: `${320 * zoom}px`,
+                width: `${520 * zoom} px`,
+                height: `${320 * zoom} px`,
                 minWidth: '500px'
               }}
             >
@@ -217,7 +217,7 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
                       width={elem.width}
                       height={elem.height}
                       rx="3"
-                      className={`transition-all duration-150 ${getTypeColor(elem.type, isSelected)}`}
+                      className={`transition-all duration-150${getTypeColor(elem.type, isSelected)}`}
                     />
                     {isShort && (
                       <circle cx={elem.x + elem.width / 2} cy={elem.y + elem.height / 2} r="4" fill="#f43f5e" className="animate-ping" />
@@ -241,10 +241,10 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
           </div>
 
           {/* Quick Legend Bar */}
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-400">
-            <span className="font-semibold text-slate-300">Leyenda:</span>
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-purple-500"></span> Integrado (IC)</span>
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-blue-500"></span> MOSFET</span>
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-gray-500">
+            <span className="font-semibold text-gray-700">Leyenda:</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#714B67]"></span> Integrado (IC)</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#714B67]"></span> MOSFET</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Bobina (Coil)</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Capacitor (Cap)</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Resistor</span>
@@ -252,11 +252,11 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
         </div>
 
         {/* Right 1 Col: Component Inspector & Diagnostics */}
-        <div className="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between space-y-4 shadow-xl">
+        <div className="bg-white border border-gray-200 p-5 rounded-md flex flex-col justify-between space-y-4 shadow-sm">
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Inspector de Componente</span>
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+            <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Inspector de Componente</span>
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#f3eef1] text-[#714B67]">
                 {selectedComponent?.type || 'N/A'}
               </span>
             </div>
@@ -264,37 +264,37 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
             {selectedComponent ? (
               <div className="space-y-3 text-sm">
                 <div>
-                  <h3 className="font-mono font-black text-lg text-white">{selectedComponent.name}</h3>
-                  <p className="text-xs text-slate-400">Identificador: <strong className="text-cyan-400">{selectedComponent.id}</strong></p>
+                  <h3 className="font-mono font-semibold text-lg text-gray-900">{selectedComponent.name}</h3>
+                  <p className="text-xs text-gray-500">Identificador: <strong className="text-[#714B67]">{selectedComponent.id}</strong></p>
                 </div>
 
-                <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2 font-mono text-xs">
+                <div className="bg-white p-3.5 rounded-md border border-gray-200 space-y-2 font-mono text-xs">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Riel de Voltaje:</span>
-                    <strong className="text-purple-300">{selectedComponent.voltage}</strong>
+                    <span className="text-gray-500">Riel de Voltaje:</span>
+                    <strong className="text-[#714B67]">{selectedComponent.voltage}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Escala de Diodos:</span>
-                    <strong className="text-emerald-400">{selectedComponent.diodeDrop || '0.450V'}</strong>
+                    <span className="text-gray-500">Escala de Diodos:</span>
+                    <strong className="text-emerald-600">{selectedComponent.diodeDrop || '0.450V'}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Número de Pines:</span>
-                    <strong className="text-slate-200">{selectedComponent.pins} pines</strong>
+                    <span className="text-gray-500">Número de Pines:</span>
+                    <strong className="text-gray-800">{selectedComponent.pins} pines</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Ubicación Cara:</span>
-                    <strong className="text-slate-200">{selectedComponent.side}</strong>
+                    <span className="text-gray-500">Ubicación Cara:</span>
+                    <strong className="text-gray-800">{selectedComponent.side}</strong>
                   </div>
                 </div>
 
                 {/* Specific Warning for Common Defect Components (like PC412) */}
                 {selectedComponent.id === 'PC412' && (
-                  <div className="bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl space-y-1.5">
-                    <div className="flex items-center space-x-1.5 text-rose-400 font-bold text-xs">
+                  <div className="bg-rose-500/10 border border-rose-500/30 p-3 rounded-md space-y-1.5">
+                    <div className="flex items-center space-x-1.5 text-rose-600 font-bold text-xs">
                       <AlertCircle className="w-4 h-4" />
                       <span>Falla Típica Detectada en LA-D871P</span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-snug">
+                    <p className="text-xs text-gray-700 leading-snug">
                       Este capacitor cerámico de 10uF 25V entra en cortocircuito tras picos de tensión, tumbando la línea <strong>+3VALWP</strong> a 0.2V y bloqueando el encendido.
                     </p>
                   </div>
@@ -302,26 +302,26 @@ export const BoardviewViewer: React.FC<BoardviewViewerProps> = ({ initialCode = 
 
                 {/* Reference Power Rails for this Model */}
                 <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Rieles de Poder de Referencia</h4>
+                  <h4 className="text-xs font-bold uppercase text-gray-500">Rieles de Poder de Referencia</h4>
                   <div className="max-h-36 overflow-y-auto space-y-1 text-xs font-mono">
                     {Object.entries(selectedMb?.powerRailsReference || {}).map(([rail, info]) => (
-                      <div key={rail} className="p-2 bg-slate-950/60 rounded border border-slate-800/80 flex justify-between">
-                        <span className="text-cyan-300">{rail}:</span>
-                        <span className="text-slate-300">{info.expectedVolts}V (Coil: {info.coil || 'N/A'})</span>
+                      <div key={rail} className="p-2 bg-white/60 rounded border border-gray-200 flex justify-between">
+                        <span className="text-[#714B67]">{rail}:</span>
+                        <span className="text-gray-700">{info.expectedVolts}V (Coil: {info.coil || 'N/A'})</span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-slate-400">Selecciona un componente en la placa para ver sus pines y mediciones.</p>
+              <p className="text-xs text-gray-500">Selecciona un componente en la placa para ver sus pines y mediciones.</p>
             )}
           </div>
 
           {selectedComponent && (
             <button
               onClick={() => onDiagnoseComponent?.(selectedComponent.id, selectedComponent.voltage)}
-              className="w-full py-2.5 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white rounded-xl font-bold text-xs transition-all shadow-lg shadow-purple-600/20 flex items-center justify-center space-x-2"
+              className="w-full py-2.5 bg-[#714B67] text-white rounded-md font-bold text-xs transition-all shadow-sm flex items-center justify-center space-x-2"
             >
               <Zap className="w-4 h-4" />
               <span>Enviar a Diagnóstico IA</span>

@@ -82,22 +82,22 @@ export const WindowsQuickSearch: React.FC<WindowsQuickSearchProps> = ({
       onClick={onClose}
     >
       <div 
-        className="w-[540px] bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden animate-scale-up"
+        className="w-[540px] bg-white border border-gray-300 rounded-md shadow-sm overflow-hidden animate-scale-up"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Search Header */}
-        <div className="p-3 border-b border-slate-800 flex items-center space-x-3 bg-slate-950/80">
-          <Search className="w-4 h-4 text-cyan-400 shrink-0" />
+        <div className="p-3 border-b border-gray-200 flex items-center space-x-3 bg-white/80">
+          <Search className="w-4 h-4 text-[#714B67] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Escribe para buscar comandos, módulos o herramientas (o usa flechas)..."
-            className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-gray-900 placeholder-slate-500 focus:outline-none"
           />
-          <kbd className="text-[10px] bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded text-slate-400 font-mono">
+          <kbd className="text-[10px] bg-gray-100 border border-gray-300 px-1.5 py-0.5 rounded text-gray-500 font-mono">
             ESC
           </kbd>
         </div>
@@ -105,7 +105,7 @@ export const WindowsQuickSearch: React.FC<WindowsQuickSearchProps> = ({
         {/* Results List */}
         <div className="max-h-72 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="p-6 text-center text-slate-500 text-xs">
+            <div className="p-6 text-center text-gray-500 text-xs">
               No se encontraron coincidencias para "{query}"
             </div>
           ) : (
@@ -121,19 +121,19 @@ export const WindowsQuickSearch: React.FC<WindowsQuickSearchProps> = ({
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-colors ${
-                    isSelected ? 'bg-brand-gradient text-white shadow-md' : 'hover:bg-slate-800/60 text-slate-300'
+                    isSelected ? 'bg-[#714B67] text-white shadow-md' : 'hover:bg-gray-100/60 text-gray-700'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4${isSelected ? 'text-gray-900' : 'text-gray-500'}`} />
                     <div>
                       <div className="font-semibold text-[13px]">{item.label}</div>
-                      <div className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-slate-500'}`}>
+                      <div className={`text-[10px]${isSelected ? 'text-white/80' : 'text-gray-500'}`}>
                         {item.category}
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className={`w-3.5 h-3.5 ${isSelected ? 'opacity-100' : 'opacity-0'}`} />
+                  <ArrowRight className={`w-3.5 h-3.5${isSelected ? 'opacity-100' : 'opacity-0'}`} />
                 </div>
               );
             })
@@ -141,7 +141,7 @@ export const WindowsQuickSearch: React.FC<WindowsQuickSearchProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="h-[32px] bg-slate-950 px-3 flex items-center justify-between border-t border-slate-800 text-[10px] text-slate-500 font-mono">
+        <div className="h-[32px] bg-white px-3 flex items-center justify-between border-t border-gray-200 text-[10px] text-gray-500 font-mono">
           <span>Navegar: ↑ ↓ &bull; Seleccionar: ENTER &bull; Salir: ESC</span>
           <span>ByteTaller Windows PowerRun</span>
         </div>

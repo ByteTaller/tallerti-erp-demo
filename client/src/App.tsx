@@ -6,9 +6,6 @@ import { ToastProvider, useToast } from './context/ToastContext.js';
 import { SettingsProvider } from './context/SettingsContext.js';
 
 // Desktop Shell Windows 11 Components
-import { WindowsTitleBar } from './components/desktop/WindowsTitleBar.js';
-import { WindowsMenuBar } from './components/desktop/WindowsMenuBar.js';
-import { WindowsStatusBar } from './components/desktop/WindowsStatusBar.js';
 import { WindowsCloseDialog } from './components/desktop/WindowsCloseDialog.js';
 import { WindowsQuickSearch } from './components/desktop/WindowsQuickSearch.js';
 import { Sidebar } from './components/Sidebar.js';
@@ -31,7 +28,7 @@ import { UsersManagementView } from './components/UsersManagementView.js';
 // Modals & Widgets
 import { WorkshopCheckInModal } from './components/WorkshopCheckInModal.js';
 import { AIAssistantChat } from './components/AIAssistantChat.js';
-import { Laptop, Maximize2 } from 'lucide-react';
+import { Laptop, Maximize2, Search, Plus } from 'lucide-react';
 
 export const AppContent: React.FC = () => {
   const [currentView, setCurrentView] = useState<string>(()=>{const v=new URLSearchParams(location.search).get('view');return v && ['dashboard','tickets','workshop','crm','customers','inventory','billing'].includes(v)?v:'dashboard';});
@@ -124,18 +121,18 @@ export const AppContent: React.FC = () => {
   // When minimized, show a desktop taskbar restoration banner
   if (isMinimized) {
     return (
-      <div className="h-screen w-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center select-none font-windows">
-        <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-sm w-full space-y-4">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-brand-gradient flex items-center justify-center text-white text-xl font-black shadow-lg glow-brand">
+      <div className="h-screen w-screen bg-white flex flex-col items-center justify-center p-6 text-center select-none font-windows">
+        <div className="p-6 bg-white border border-gray-200 rounded-md shadow-sm max-w-sm w-full space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-md bg-[#714B67] flex items-center justify-center text-white text-xl font-semibold shadow-sm">
             BT
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-100">ByteTaller ERP</h2>
-            <p className="text-xs text-slate-400 mt-1">La aplicación está minimizada en segundo plano.</p>
+            <h2 className="text-base font-bold text-gray-900">ByteTaller ERP</h2>
+            <p className="text-xs text-gray-500 mt-1">La aplicación está minimizada en segundo plano.</p>
           </div>
           <button
             onClick={() => setIsMinimized(false)}
-            className="w-full py-2 px-4 rounded-lg bg-brand-gradient text-white text-xs font-semibold shadow-md flex items-center justify-center space-x-2 hover:opacity-95 transition-all"
+            className="w-full py-2 px-4 rounded-lg bg-[#714B67] text-white text-xs font-semibold shadow-md flex items-center justify-center space-x-2 hover:opacity-95 transition-all"
           >
             <Maximize2 className="w-4 h-4" />
             <span>Restaurar Ventana de Trabajo</span>
@@ -147,33 +144,26 @@ export const AppContent: React.FC = () => {
 
   const appMainShell = (
     <div 
-      className="flex flex-col h-full w-full bg-[var(--bg-app)] text-slate-100 overflow-hidden font-windows select-none"
+      className="flex flex-col h-full w-full bg-[var(--bg-app)] text-gray-900 overflow-hidden font-windows select-none"
       style={{ zoom: `${zoomLevel}%` }}
     >
-      {/* 1. Native Windows 11 TitleBar */}
-      <WindowsTitleBar
-        activeViewTitle={viewTitles[currentView] || 'ByteTaller ERP'}
-        isMaximized={isMaximized}
-        isWindowedMode={isWindowedMode}
-        onMinimize={() => setIsMinimized(true)}
-        onToggleMaximize={handleToggleMaximize}
-        onToggleWindowedMode={() => setIsWindowedMode(prev => !prev)}
-        onClose={() => setIsCloseDialogOpen(true)}
-        onOpenSearch={() => setIsSearchOpen(true)}
-      />
+      {/* Barra superior */}
+      <header className="h-[46px] shrink-0 bg-[#714B67] text-white flex items-center justify-between px-4 select-none">
+        <div className="flex items-center space-x-3 min-w-0">
+          <span className="font-semibold tracking-wide">TallerTI</span>
+          <span className="text-white/60">|</span>
+          <span className="text-sm text-white/90 truncate">{viewTitles[currentView] || 'ByteTaller ERP'}</span>
+        </div>
+        <div className="flex items-center space-x-2">
+          <button onClick={() => setIsSearchOpen(true)} className="flex items-center space-x-1.5 px-3 py-1.5 rounded text-xs font-medium text-white/90 hover:bg-white/10 transition-colors">
+            <Search className="w-3.5 h-3.5" /><span>Buscar</span>
+          </button>
+          <button onClick={() => setIsCheckInOpen(true)} className="flex items-center space-x-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-white text-[#714B67] hover:bg-gray-100 transition-colors">
+            <Plus className="w-3.5 h-3.5" /><span>Nuevo ingreso</span>
+          </button>
+        </div>
+      </header>
 
-      {/* 2. Desktop Menu Bar & CommandBar */}
-      <WindowsMenuBar
-        currentView={currentView}
-        onSelectView={(v) => setCurrentView(v)}
-        onOpenCheckIn={() => setIsCheckInOpen(true)}
-        onOpenWhatsApp={() => setCurrentView('whatsapp')}
-        onOpenAI={() => setIsAIOpen(true)}
-        onOpenSettings={() => setCurrentView('settings')}
-        onToggleWindowedMode={() => setIsWindowedMode(prev => !prev)}
-      />
-
-      {/* 3. Center Workspace: Windows 11 NavigationView + Content Area */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Windows 11 Navigation Pane */}
         <Sidebar
@@ -184,7 +174,7 @@ export const AppContent: React.FC = () => {
         />
 
         {/* View Router Main Content */}
-        <main className="flex-1 overflow-y-auto bg-[var(--bg-app)] bg-grid-pattern relative">
+        <main className="flex-1 overflow-y-auto bg-[var(--bg-app)] relative">
           {currentView === 'dashboard' && (
             <DashboardView
               onNavigate={(v) => setCurrentView(v)}
@@ -252,11 +242,6 @@ export const AppContent: React.FC = () => {
         </main>
       </div>
 
-      {/* 4. Windows 11 Bottom Status Bar */}
-      <WindowsStatusBar
-        zoomLevel={zoomLevel}
-        onZoomChange={(newZoom) => setZoomLevel(newZoom)}
-      />
 
       {/* Floating Check-In Modal */}
       <WorkshopCheckInModal
@@ -296,7 +281,7 @@ export const AppContent: React.FC = () => {
   if (isWindowedMode) {
     return (
       <div className="h-screen w-screen win11-desktop-workspace p-3 md:p-6 flex items-center justify-center overflow-hidden">
-        <div className="w-full h-full max-w-[1600px] max-h-[960px] win11-window-container flex flex-col bg-slate-950">
+        <div className="w-full h-full max-w-[1600px] max-h-[960px] win11-window-container flex flex-col bg-white">
           {appMainShell}
         </div>
       </div>
@@ -312,7 +297,7 @@ export const AppContent: React.FC = () => {
 
 const AuthGate: React.FC = () => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="h-screen w-screen bg-slate-950 flex items-center justify-center text-slate-300 text-sm">Cargando…</div>;
+  if (loading) return <div className="h-screen w-screen bg-white flex items-center justify-center text-gray-700 text-sm">Cargando…</div>;
   if (!user) return <LoginView />;
   return <AppContent />;
 };

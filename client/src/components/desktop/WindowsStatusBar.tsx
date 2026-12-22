@@ -26,31 +26,31 @@ export const WindowsStatusBar: React.FC<WindowsStatusBarProps> = ({ zoomLevel, o
   }, []);
 
   return (
-    <footer className="h-[26px] bg-[var(--bg-statusbar)] border-t border-[var(--border-win)] px-3 flex items-center justify-between select-none text-[11px] font-windows text-slate-400 z-30 shrink-0">
+    <footer className="h-[26px] bg-[var(--bg-statusbar)] border-t border-[var(--border-win)] px-3 flex items-center justify-between select-none text-[11px] font-windows text-gray-500 z-30 shrink-0">
       {/* Left Status Indicators */}
       <div className="flex items-center space-x-3">
         <div className="flex items-center space-x-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
-          <span className="text-slate-200 font-medium">Listo</span>
+          <span className="text-gray-800 font-medium">Listo</span>
         </div>
 
-        <span className="text-slate-700">|</span>
+        <span className="text-gray-700">|</span>
 
-        <div className="flex items-center space-x-1 text-slate-400 hover:text-slate-200 transition-colors cursor-default" title="Base de datos SQLite local en modo WAL de alta velocidad">
-          <Database className="w-3 h-3 text-cyan-400" />
+        <div className="flex items-center space-x-1 text-gray-500 hover:text-gray-800 transition-colors cursor-default" title="Base de datos SQLite local en modo WAL de alta velocidad">
+          <Database className="w-3 h-3 text-[#714B67]" />
           <span>SQLite WAL</span>
         </div>
 
-        <span className="text-slate-700">|</span>
+        <span className="text-gray-700">|</span>
 
-        <div className="flex items-center space-x-1 text-slate-400" title="Latencia WebSocket con servidor Express en puerto 4000">
-          <Activity className="w-3 h-3 text-emerald-400" />
+        <div className="flex items-center space-x-1 text-gray-500" title="Latencia WebSocket con servidor Express en puerto 4000">
+          <Activity className="w-3 h-3 text-emerald-600" />
           <span>WebSocket 12ms</span>
         </div>
 
-        <span className="text-slate-700 hidden sm:inline">|</span>
+        <span className="text-gray-700 hidden sm:inline">|</span>
 
-        <span className="hidden sm:inline text-slate-500">
+        <span className="hidden sm:inline text-gray-500">
           {settings.companyName} &bull; {settings.city || ''}
         </span>
       </div>
@@ -58,19 +58,19 @@ export const WindowsStatusBar: React.FC<WindowsStatusBarProps> = ({ zoomLevel, o
       {/* Right User, Zoom & Windows Clock */}
       <div className="flex items-center space-x-3">
         {/* Active User */}
-        <div className="hidden md:flex items-center space-x-1 text-slate-300">
+        <div className="hidden md:flex items-center space-x-1 text-gray-700">
           <ShieldCheck className="w-3 h-3 text-brand-primary" />
-          <span className="font-medium text-slate-200">{user?.fullName || 'Alejandro Ramos'}</span>
-          <span className="text-[10px] text-slate-500 font-mono">({user?.role || 'ADMIN'})</span>
+          <span className="font-medium text-gray-800">{user?.fullName || 'Alejandro Ramos'}</span>
+          <span className="text-[10px] text-gray-500 font-mono">({user?.role || 'ADMIN'})</span>
         </div>
 
-        <span className="text-slate-700 hidden md:inline">|</span>
+        <span className="text-gray-700 hidden md:inline">|</span>
 
         {/* Zoom Controls */}
-        <div className="flex items-center space-x-1 text-slate-400">
+        <div className="flex items-center space-x-1 text-gray-500">
           <button
             onClick={() => onZoomChange(Math.max(80, zoomLevel - 10))}
-            className="hover:text-white transition-colors"
+            className="hover:text-gray-900 transition-colors"
             title="Reducir Zoom"
           >
             <ZoomOut className="w-3 h-3" />
@@ -78,19 +78,19 @@ export const WindowsStatusBar: React.FC<WindowsStatusBarProps> = ({ zoomLevel, o
           <span className="font-mono text-[10px] w-8 text-center">{zoomLevel}%</span>
           <button
             onClick={() => onZoomChange(Math.min(130, zoomLevel + 10))}
-            className="hover:text-white transition-colors"
+            className="hover:text-gray-900 transition-colors"
             title="Aumentar Zoom"
           >
             <ZoomIn className="w-3 h-3" />
           </button>
         </div>
 
-        <span className="text-slate-700">|</span>
+        <span className="text-gray-700">|</span>
 
         {/* Windows Live Clock */}
-        <div className="flex items-center space-x-1.5 text-slate-300 font-mono text-[10px]">
+        <div className="flex items-center space-x-1.5 text-gray-700 font-mono text-[10px]">
           <span>{timeStr}</span>
-          <span className="text-slate-600">&bull;</span>
+          <span className="text-gray-600">&bull;</span>
           <span>{dateStr}</span>
         </div>
       </div>

@@ -46,21 +46,21 @@ export const WindowsTitleBar: React.FC<WindowsTitleBarProps> = ({
           />
         ) : null}
         <div 
-          className="w-4 h-4 rounded bg-brand-gradient flex items-center justify-center text-[9px] font-black text-white shrink-0"
+          className="w-4 h-4 rounded bg-[#714B67] flex items-center justify-center text-[9px] font-semibold text-white shrink-0"
           style={{ display: settings.logoUrl ? 'none' : 'flex' }}
         >
           BT
         </div>
 
         <div className="flex items-center space-x-1.5 truncate">
-          <span className="font-semibold text-slate-200 truncate">
+          <span className="font-semibold text-gray-800 truncate">
             {settings.companyName || 'ByteTaller'}
           </span>
-          <span className="text-slate-500 text-[11px]">-</span>
-          <span className="text-slate-400 font-normal text-[11px] truncate">
+          <span className="text-gray-500 text-[11px]">-</span>
+          <span className="text-gray-500 font-normal text-[11px] truncate">
             {activeViewTitle}
           </span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800/80 text-emerald-400 border border-slate-700/60 font-mono">
+          <span className="text-[10px] px-1.5 py-0.2 rounded bg-gray-100/80 text-emerald-600 border border-gray-300 font-mono">
             Desktop App
           </span>
         </div>
@@ -71,14 +71,14 @@ export const WindowsTitleBar: React.FC<WindowsTitleBarProps> = ({
         <button
           onClick={onOpenSearch}
           type="button"
-          className="w-full max-w-sm h-[26px] bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/60 hover:border-slate-600 rounded-md px-2.5 flex items-center justify-between text-[11px] text-slate-400 hover:text-slate-200 transition-all shadow-inner group"
+          className="w-full max-w-sm h-[26px] bg-gray-50/80 hover:bg-gray-100/90 border border-gray-300 hover:border-gray-300 rounded-md px-2.5 flex items-center justify-between text-[11px] text-gray-500 hover:text-gray-800 transition-all shadow-inner group"
           title="Buscar comandos, módulos o números de orden (Ctrl + K)"
         >
           <div className="flex items-center space-x-2 truncate">
-            <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 transition-colors" />
+            <Search className="w-3.5 h-3.5 text-gray-500 group-hover:text-[#714B67] transition-colors" />
             <span className="truncate">Buscar en ByteTaller ERP (tickets, taller, repuestos)...</span>
           </div>
-          <kbd className="hidden sm:inline-flex items-center text-[10px] bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded text-slate-300 font-mono">
+          <kbd className="hidden sm:inline-flex items-center text-[10px] bg-gray-100 border border-gray-300 px-1.5 py-0.5 rounded text-gray-700 font-mono">
             Ctrl + K
           </kbd>
         </button>
@@ -89,20 +89,20 @@ export const WindowsTitleBar: React.FC<WindowsTitleBarProps> = ({
         {/* Theme quick toggle */}
         <button
           onClick={toggleTheme}
-          className="h-[34px] px-2.5 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors flex items-center justify-center"
+          className="h-[34px] px-2.5 text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors flex items-center justify-center"
           title={settings.themeMode === 'dark' ? 'Cambiar a Modo Claro de Windows' : 'Cambiar a Modo Oscuro'}
         >
           {settings.themeMode === 'dark' ? (
-            <Sun className="w-3.5 h-3.5 text-amber-400" />
+            <Sun className="w-3.5 h-3.5 text-amber-600" />
           ) : (
-            <Moon className="w-3.5 h-3.5 text-indigo-500" />
+            <Moon className="w-3.5 h-3.5 text-[#714B67]" />
           )}
         </button>
 
         {/* Windowed frame toggle button */}
         <button
           onClick={onToggleWindowedMode}
-          className="h-[34px] px-2.5 text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors flex items-center justify-center"
+          className="h-[34px] px-2.5 text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors flex items-center justify-center"
           title={isWindowedMode ? 'Expandir a Pantalla Completa' : 'Modo Marco de Ventana Flotante'}
         >
           {isWindowedMode ? (
